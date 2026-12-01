@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Imob"
         mc:Ignorable="d"
-        Title="Imob" UseLayoutRounding="True" Icon="/IcoImob.png"
+        Title="Imob" UseLayoutRounding="True" Icon="pack://application:,,,/IcoImob.ico"
         WindowStartupLocation="CenterScreen" ResizeMode="CanResize">
 
     <Window.Resources>
@@ -84,7 +84,7 @@
     </Window.Resources>
     <Grid>
         <Grid.Background>
-            <ImageBrush ImageSource="/LogoImob.png" Stretch="None"/>
+			<ImageBrush ImageSource="pack://application:,,,/LogoImob.png" Stretch="None"/>
         </Grid.Background>
 
         <!-- Painel de Login -->

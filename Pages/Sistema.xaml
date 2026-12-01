@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Imob"
         mc:Ignorable="d"
-        Title="Sistema" Height="1080" Width="1920" Icon="/IcoImob.png" Cursor="">
+        Title="Sistema" Height="1080" Width="1920" Icon="pack://application:,,,/IcoImob.ico" Cursor="">
     <Window.Resources>
         <!-- Estilo TextBox -->
         <Style x:Key="ModernTextBox" TargetType="TextBox">
@@ -334,7 +334,7 @@
             <Label x:Name="UsuarioAtivo" Grid.Column="3" Content="UsuarioAtivo" Height="58" VerticalAlignment="Center" MinWidth="180" Background="{x:Null}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" BorderBrush="White" Foreground="White" FontSize="20" Padding="8,0"/>
             <Grid Grid.Column="5" Width="52" Height="52" VerticalAlignment="Center">
                 <Ellipse x:Name="CircPwrOff" Width="49" Height="49" Fill="#FFEFEFEF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                <Image x:Name="ImgPwrOff" Width="52" Height="50" Source="/Pages/icons8-power-off-64.png" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Image x:Name="ImgPwrOff" Width="52" Height="50" Source="pa/Pages/icons8-power-off-64.png" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Grid>
         </Grid>
 

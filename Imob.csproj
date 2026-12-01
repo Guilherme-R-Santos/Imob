@@ -1,58 +1,61 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
-    <Nullable>disable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <UseWPF>true</UseWPF>
-  </PropertyGroup>
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<Nullable>disable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+		<ApplicationIcon>IcoImob.ico</ApplicationIcon>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <Compile Remove="ViewModels\**" />
-    <EmbeddedResource Remove="ViewModels\**" />
-    <None Remove="ViewModels\**" />
-    <Page Remove="ViewModels\**" />
-  </ItemGroup>
+	<ItemGroup>
+		<Compile Remove="ViewModels\**" />
+		<EmbeddedResource Remove="ViewModels\**" />
+		<None Remove="ViewModels\**" />
+		<Page Remove="ViewModels\**" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <None Remove="IcoImob.png" />
-    <None Remove="LogoImob.png" />
-    <None Remove="Pages\icons8-power-off-64.png" />
-  </ItemGroup>
+	<ItemGroup>
+		<None Remove="IcoImob.ico" />
+		<None Remove="IcoImob.png" />
+		<None Remove="LogoImob.png" />
+		<None Remove="Pages\icons8-power-off-64.png" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Humanizer" Version="3.0.10" />
-    <PackageReference Include="Microsoft.AspNet.WebApi.Client" Version="6.0.0" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.5">
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-      <PrivateAssets>all</PrivateAssets>
-    </PackageReference>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.5" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.5" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="PDFsharp" Version="6.2.4" />
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Humanizer" Version="3.0.10" />
+		<PackageReference Include="Microsoft.AspNet.WebApi.Client" Version="6.0.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.5">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.5" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.5" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="PDFsharp" Version="6.2.4" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <Resource Include="IcoImob.png" />
-    <Resource Include="LogoImob.png" />
-    <Resource Include="Pages\icons8-power-off-64.png" />
-  </ItemGroup>
+	<ItemGroup>
+		<Resource Include="IcoImob.ico" />
+		<Resource Include="IcoImob.png" />
+		<Resource Include="LogoImob.png" />
+		<Resource Include="Pages\icons8-power-off-64.png" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <None Include=".github\copilot-instructions.md" />
-  </ItemGroup>
+	<ItemGroup>
+		<None Include=".github\copilot-instructions.md" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <None Include="appsettings.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Include="appsettings.Development.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Include="session-state\files\partilha-test\partilha-test.csproj" />
-    <None Include="session-state\files\repasse-verificacao\repasse-verificacao.csproj" />
-  </ItemGroup>
+	<ItemGroup>
+		<None Include="appsettings.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="appsettings.Development.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="session-state\files\partilha-test\partilha-test.csproj" />
+		<None Include="session-state\files\repasse-verificacao\repasse-verificacao.csproj" />
+	</ItemGroup>
 
 </Project>
