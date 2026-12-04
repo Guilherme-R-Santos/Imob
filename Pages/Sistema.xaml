@@ -5,31 +5,72 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Imob"
         mc:Ignorable="d"
-        Title="Sistema" Height="1080" Width="1920" Icon="pack://application:,,,/IcoImob.ico" Cursor="">
+        Title="Sistema" Height="1080" Width="1920" Icon="pack://application:,,,/IcoImob.ico" Cursor=""
+        FontFamily="Segoe UI" UseLayoutRounding="True">
     <Window.Resources>
+        <LinearGradientBrush x:Key="GlassBorderBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FFFFFFFF" Offset="0"/>
+            <GradientStop Color="#80FFFFFF" Offset="0.5"/>
+            <GradientStop Color="#EFFFFFFF" Offset="1"/>
+        </LinearGradientBrush>
+        <Style x:Key="GlassPanel" TargetType="Border">
+            <Setter Property="Background" Value="#99FFFFFF"/>
+            <Setter Property="BorderBrush" Value="{StaticResource GlassBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="CornerRadius" Value="24"/>
+            <Setter Property="Padding" Value="16"/>
+        </Style>
+        <Style x:Key="GlassModal" TargetType="Border" BasedOn="{StaticResource GlassPanel}">
+            <Setter Property="Background" Value="#F2FFF9F3"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="#EFFFFFFF"/>
+            <Setter Property="BorderBrush" Value="#CCFFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#382B24"/>
+        </Style>
+        <Style TargetType="DatePicker">
+            <Setter Property="Height" Value="{x:Static local:App.AlturaCampo}"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+        </Style>
         <!-- Estilo TextBox -->
         <Style x:Key="ModernTextBox" TargetType="TextBox">
             <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Padding" Value="12,10"/>
-            <Setter Property="BorderThickness" Value="0,0,0,2"/>
-            <Setter Property="BorderBrush" Value="#CCCCCC"/>
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="Black"/>
-            <Setter Property="CaretBrush" Value="#2196F3"/>
-            <Style.Triggers>
-                <Trigger Property="IsFocused" Value="True">
-                    <Setter Property="BorderBrush" Value="#FFF77A10"/>
-                </Trigger>
-            </Style.Triggers>
+            <Setter Property="Height" Value="{x:Static local:App.AlturaCampo}"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="Padding" Value="12,4"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#D9FFFFFF"/>
+            <Setter Property="Background" Value="#D9FFFFFF"/>
+            <Setter Property="Foreground" Value="#382B24"/>
+            <Setter Property="CaretBrush" Value="#C65A0B"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="FieldBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="FieldBorder" Property="BorderBrush" Value="#E87419"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="FieldBorder" Property="Opacity" Value="0.6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
         <!-- Estilo SearchBox -->
         <Style x:Key="ModernSearchBox" TargetType="TextBox" BasedOn="{StaticResource ModernTextBox}">
-            <Setter Property="Padding" Value="0,12,12,12"/>
-            <Setter Property="BorderThickness" Value="2"/>
-            <Setter Property="BorderBrush" Value="#FFE0E0E0"/>
-            <Setter Property="Background" Value="#FFFDF6F0"/>
-            <Setter Property="MinHeight" Value="44"/>
+            <Setter Property="Padding" Value="0,4,12,4"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#D9FFFFFF"/>
+            <Setter Property="Background" Value="#D9FFFFFF"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TextBox">
@@ -42,7 +83,7 @@
 
                                 <Path Grid.Column="0" Data="M10,2 A8,8 0 1 0 10.01,2 Z M15,15 L22,22" Stroke="#FFF27F1D" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="8,0" VerticalAlignment="Center" Stretch="Uniform"/>
 
-                                <ScrollViewer x:Name="PART_ContentHost" Grid.Column="1" Margin="0,0,0,0" Focusable="False"/>
+                                <ScrollViewer x:Name="PART_ContentHost" Grid.Column="1" VerticalAlignment="Center" Focusable="False"/>
                                 <TextBlock x:Name="Placeholder" Grid.Column="1" Text="{TemplateBinding Tag}" Foreground="#9E9E9E" Margin="0,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="Collapsed"/>
                             </Grid>
                         </Border>
@@ -77,7 +118,9 @@
         <!-- Estilo PasswordBox -->
         <Style x:Key="ModernPasswordBox" TargetType="PasswordBox">
             <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="Height" Value="{x:Static local:App.AlturaCampo}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="12,4"/>
             <Setter Property="BorderThickness" Value="0,0,0,2"/>
             <Setter Property="BorderBrush" Value="#CCCCCC"/>
             <Setter Property="Background" Value="Transparent"/>
@@ -93,32 +136,34 @@
         <!-- Estilo Botão -->
         <Style x:Key="ModernButton" TargetType="Button">
             <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Background" Value="#FFEA852F"/>
+            <Setter Property="Foreground" Value="#3F2412"/>
+            <Setter Property="Background" Value="#FFF77A10"/>
             <Setter Property="FontSize" Value="16"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Padding" Value="20,1"/>
             <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}" 
-                                CornerRadius="6"
-                                Padding="{TemplateBinding Padding}">
+                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10" Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.7"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#1976D2"/>
-                </Trigger>
-                <Trigger Property="IsPressed" Value="True">
-                    <Setter Property="Background" Value="#0D47A1"/>
-                </Trigger>
-            </Style.Triggers>
         </Style>
 
         <!-- Estilo Label -->
@@ -132,11 +177,13 @@
         <!-- Estilo ComboBox -->
         <Style x:Key="ModernComboBox" TargetType="ComboBox">
             <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Padding" Value="12,8"/>
-            <Setter Property="BorderThickness" Value="0,0,0,2"/>
-            <Setter Property="BorderBrush" Value="#CCCCCC"/>
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Height" Value="{x:Static local:App.AlturaCampo}"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="Padding" Value="12,4"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#D9FFFFFF"/>
+            <Setter Property="Background" Value="#D9FFFFFF"/>
+            <Setter Property="Foreground" Value="#382B24"/>
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
             <Setter Property="IsEditable" Value="True"/>
             <Setter Property="StaysOpenOnEdit" Value="True"/>
@@ -145,7 +192,7 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="ComboBox">
                         <Grid>
-                            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="{TemplateBinding Padding}">
                                 <Grid>
                                     <ContentPresenter x:Name="ContentSite" IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" VerticalAlignment="Center"/>
                                     <TextBox x:Name="PART_EditableTextBox" Visibility="Hidden" Background="Transparent" BorderThickness="0" VerticalContentAlignment="Center" Foreground="{TemplateBinding Foreground}"/>
@@ -297,14 +344,21 @@
 
     </Window.Resources>
 
-    <Grid HorizontalAlignment="Stretch" Cursor="">
+    <Grid HorizontalAlignment="Stretch" Cursor="" ClipToBounds="True">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="240"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <Grid.Background>
-            <ImageBrush ImageSource="/LogoImob.png" Stretch="None"/>
-        </Grid.Background>
+        <Grid x:Name="SistemaBackground" Grid.ColumnSpan="2" IsHitTestVisible="False">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FFF9F3" Offset="0"/>
+                    <GradientStop Color="#FFDDC0" Offset="0.5"/>
+                    <GradientStop Color="#F77A10" Offset="1"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+            <Image Source="pack://application:,,,/LogoImob.png" Stretch="None" Opacity="0.35"/>
+        </Grid>
         <Grid x:Name="NavBar" HorizontalAlignment="Stretch" Height="66" VerticalAlignment="Top" Grid.ColumnSpan="2" Panel.ZIndex="2" RenderTransformOrigin="0.5,0.5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -324,9 +378,9 @@
                 </TransformGroup>
             </Grid.RenderTransform>
             <Grid.Background>
-                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
-                    <GradientStop Color="#FFC7A486"/>
-                    <GradientStop Color="#FFF77A10" Offset="1"/>
+                <LinearGradientBrush EndPoint="1,1" StartPoint="0,0">
+                    <GradientStop Color="#E6F7A65F"/>
+                    <GradientStop Color="#E6F77A10" Offset="1"/>
                 </LinearGradientBrush>
             </Grid.Background>
             <Rectangle x:Name="RetangLogo" Grid.Column="0" Height="58" Margin="8,0,0,0" VerticalAlignment="Center" Width="228" Fill="White" RadiusY="10" RadiusX="10"/>
@@ -334,20 +388,31 @@
             <Label x:Name="UsuarioAtivo" Grid.Column="3" Content="UsuarioAtivo" Height="58" VerticalAlignment="Center" MinWidth="180" Background="{x:Null}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" BorderBrush="White" Foreground="White" FontSize="20" Padding="8,0"/>
             <Grid Grid.Column="5" Width="52" Height="52" VerticalAlignment="Center">
                 <Ellipse x:Name="CircPwrOff" Width="49" Height="49" Fill="#FFEFEFEF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                <Image x:Name="ImgPwrOff" Width="52" Height="50" Source="pa/Pages/icons8-power-off-64.png" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Image x:Name="ImgPwrOff" Width="52" Height="50" Source="pack://application:,,,/Pages/icons8-power-off-64.png" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Grid>
         </Grid>
 
+        <Border Grid.Column="0" Margin="8,76,8,16" CornerRadius="24" BorderThickness="1.5"
+                BorderBrush="{StaticResource GlassBorderBrush}" Background="#99FFFFFF"
+                Visibility="{Binding Visibility, ElementName=MenuNav}" IsHitTestVisible="False">
+            <Grid>
+                <Border x:Name="MenuGlassBackdrop" CornerRadius="23">
+                    <Border.Background>
+                        <VisualBrush Visual="{Binding ElementName=SistemaBackground}" ViewboxUnits="Absolute" Stretch="Fill"/>
+                    </Border.Background>
+                    <Border.Effect>
+                        <BlurEffect Radius="20" RenderingBias="Performance"/>
+                    </Border.Effect>
+                </Border>
+                <Border CornerRadius="23" Background="#A6FFFFFF"/>
+            </Grid>
+        </Border>
         <TreeView x:Name="MenuNav"
                   Grid.Column="0"
-                  HorizontalAlignment="Left"
+                  HorizontalAlignment="Stretch"
                   VerticalAlignment="Stretch"
-                  Margin="0,66,0,16"
-                  Width="240"
-                  MinWidth="220">
-            <TreeView.Effect>
-                <DropShadowEffect BlurRadius="5" ShadowDepth="1"/>
-            </TreeView.Effect>
+                  Margin="16,84,16,24"
+                  Background="Transparent" BorderThickness="0">
             <TreeViewItem x:Name="ImoveisTree" Header="Imóveis" IsExpanded="False" FontSize="24" FontFamily="Segoe UI Variable Text Semibold" BorderBrush="Black" Foreground="#FFF27F1D" Cursor="Hand" MouseDown="ImoveisTree_MouseDown" MouseDoubleClick="ImoveisTree_MouseDown"/>
             <TreeViewItem x:Name="ContratosTree" Header="Contratos" IsExpanded="False" FontSize="24" FontFamily="Segoe UI Variable Text Semibold" BorderBrush="Black" Foreground="#FFF27F1D" Cursor="Hand" MouseDown="ContratosTree_MouseDown" MouseDoubleClick="ContratosTree_MouseDown"/>
             <TreeViewItem x:Name="PessoasTree" Header="Pessoas" IsExpanded="False" FontSize="24" FontFamily="Segoe UI Variable Text Semibold" BorderBrush="Black" Foreground="#FFF27F1D" Cursor="Hand">
@@ -360,7 +425,31 @@
             </TreeViewItem>
         </TreeView>
 
-        <Border x:Name="ProprietariosPanel" Grid.Column="1" Margin="0,76,16,16" Background="White" CornerRadius="10" Panel.ZIndex="1" Padding="12" Visibility="Hidden">
+        <Border x:Name="PanelGlassBackdrop" Grid.Column="1" Margin="0,76,16,16" CornerRadius="24"
+                IsHitTestVisible="False">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Visibility" Value="Hidden"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Visibility, ElementName=ProprietariosPanel}" Value="Visible"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                        <DataTrigger Binding="{Binding Visibility, ElementName=LocatariosPanel}" Value="Visible"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                        <DataTrigger Binding="{Binding Visibility, ElementName=FiadoresPanel}" Value="Visible"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                        <DataTrigger Binding="{Binding Visibility, ElementName=ImoveisPanel}" Value="Visible"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                        <DataTrigger Binding="{Binding Visibility, ElementName=ContratosPanel}" Value="Visible"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                        <DataTrigger Binding="{Binding Visibility, ElementName=CobrancasPanel}" Value="Visible"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                        <DataTrigger Binding="{Binding Visibility, ElementName=VistoriasPanel}" Value="Visible"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <Border.Background>
+                <VisualBrush Visual="{Binding ElementName=SistemaBackground}" ViewboxUnits="Absolute" Stretch="Fill"/>
+            </Border.Background>
+            <Border.Effect>
+                <BlurEffect Radius="20" RenderingBias="Performance"/>
+            </Border.Effect>
+        </Border>
+
+        <Border x:Name="ProprietariosPanel" Grid.Column="1" Margin="0,76,16,16" Style="{StaticResource GlassPanel}" Panel.ZIndex="1" Visibility="Hidden">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="393*"/>
@@ -411,7 +500,7 @@
             </Grid>
         </Border>
 
-        <Border x:Name="LocatariosPanel" Grid.Column="1" Margin="0,76,16,16" Background="White" CornerRadius="10" Panel.ZIndex="1" Padding="12" Visibility="Hidden">
+        <Border x:Name="LocatariosPanel" Grid.Column="1" Margin="0,76,16,16" Style="{StaticResource GlassPanel}" Panel.ZIndex="1" Visibility="Hidden">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="393*"/>
@@ -462,7 +551,7 @@
             </Grid>
         </Border>
 
-        <Border x:Name="FiadoresPanel" Grid.Column="1" Margin="0,76,16,16" Background="White" CornerRadius="10" Panel.ZIndex="1" Padding="12" Visibility="Hidden">
+        <Border x:Name="FiadoresPanel" Grid.Column="1" Margin="0,76,16,16" Style="{StaticResource GlassPanel}" Panel.ZIndex="1" Visibility="Hidden">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="393*"/>
@@ -513,7 +602,7 @@
             </Grid>
         </Border>
 
-        <Border x:Name="ImoveisPanel" Grid.Column="1" Margin="0,76,16,16" Background="White" CornerRadius="10" Panel.ZIndex="1" Padding="12" Visibility="Hidden">
+        <Border x:Name="ImoveisPanel" Grid.Column="1" Margin="0,76,16,16" Style="{StaticResource GlassPanel}" Panel.ZIndex="1" Visibility="Hidden">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="393*"/>
@@ -567,7 +656,7 @@
             </Grid>
         </Border>
 
-        <Border x:Name="ContratosPanel" Grid.Column="1" Margin="0,76,16,16" Background="White" CornerRadius="10" Panel.ZIndex="1" Padding="12" Visibility="Hidden">
+        <Border x:Name="ContratosPanel" Grid.Column="1" Margin="0,76,16,16" Style="{StaticResource GlassPanel}" Panel.ZIndex="1" Visibility="Hidden">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="393*"/>
@@ -618,7 +707,7 @@
             </Grid>
         </Border>
 
-        <Border x:Name="CobrancasPanel" Grid.Column="1" Margin="0,76,16,16" Background="White" CornerRadius="10" Panel.ZIndex="1" Padding="12" Visibility="Hidden">
+        <Border x:Name="CobrancasPanel" Grid.Column="1" Margin="0,76,16,16" Style="{StaticResource GlassPanel}" Panel.ZIndex="1" Visibility="Hidden">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="393*"/>
@@ -706,7 +795,7 @@
             </Grid>
         </Border>
 
-        <Border x:Name="VistoriasPanel" Grid.Column="1" Margin="0,76,16,16" Background="White" CornerRadius="10" Panel.ZIndex="1" Padding="12" Visibility="Hidden">
+        <Border x:Name="VistoriasPanel" Grid.Column="1" Margin="0,76,16,16" Style="{StaticResource GlassPanel}" Panel.ZIndex="1" Visibility="Hidden">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="393*"/>
@@ -755,7 +844,7 @@
         </Border>
 
         <Grid x:Name="ContratoModalOverlayCriar" Visibility="Hidden" Grid.ColumnSpan="2" Margin="0,66,0,0" Panel.ZIndex="3" Background="#80000000">
-            <Border Width="1000" Height="680" Background="White" CornerRadius="10" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="18">
+            <Border Width="1000" Height="680" Style="{StaticResource GlassModal}" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="1.4*"/>
@@ -913,7 +1002,7 @@
         </Grid>
 
         <Grid x:Name="CobrancaModalOverlayCriar" Visibility="Hidden" Grid.ColumnSpan="2" Margin="0,66,0,0" Panel.ZIndex="3" Background="#80000000">
-            <Border Width="1000" Height="560" Background="White" CornerRadius="10" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="18">
+            <Border Width="1000" Height="560" Style="{StaticResource GlassModal}" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="1.4*"/>
@@ -976,7 +1065,7 @@
         </Grid>
 
         <Grid x:Name="CobrancaModalOverlayVisualizar" Visibility="Hidden" Grid.ColumnSpan="2" Margin="0,66,0,0" Panel.ZIndex="3" Background="#80000000">
-            <Border Width="1000" Height="640" Background="White" CornerRadius="10" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="18">
+            <Border Width="1000" Height="640" Style="{StaticResource GlassModal}" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="1.4*"/>
@@ -1074,7 +1163,7 @@
         </Grid>
 
         <Grid x:Name="ContratoModalOverlayVisualizar" Visibility="Hidden" Grid.ColumnSpan="2" Margin="0,66,0,0" Panel.ZIndex="3" Background="#80000000">
-            <Border Width="1000" Height="680" Background="White" CornerRadius="10" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="18">
+            <Border Width="1000" Height="680" Style="{StaticResource GlassModal}" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="1.4*"/>
@@ -1243,7 +1332,7 @@
         </Grid>
 
         <Grid x:Name="ProprietarioModalOverlayCriar" Visibility="Hidden" Grid.ColumnSpan="2" Margin="0,66,0,0" Panel.ZIndex="3" Background="#80000000">
-            <Border Width="1000" Height="680" Background="White" CornerRadius="10" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="18">
+            <Border Width="1000" Height="680" Style="{StaticResource GlassModal}" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="2*"/>
@@ -1361,7 +1450,7 @@
         </Grid>
 
         <Grid x:Name="ProprietarioModalOverlayEditar" Visibility="Hidden" Grid.ColumnSpan="2" Margin="0,66,0,0" Panel.ZIndex="3" Background="#80000000">
-            <Border Width="1000" Height="680" Background="White" CornerRadius="10" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="18">
+            <Border Width="1000" Height="680" Style="{StaticResource GlassModal}" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="48"/>
@@ -1474,7 +1563,7 @@
         </Grid>
 
         <Grid x:Name="LocatarioModalOverlayCriar" Visibility="Hidden" Grid.ColumnSpan="2" Margin="0,66,0,0" Panel.ZIndex="3" Background="#80000000">
-            <Border Width="1000" Height="680" Background="White" CornerRadius="10" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="18">
+            <Border Width="1000" Height="680" Style="{StaticResource GlassModal}" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="2*"/>
@@ -1593,7 +1682,7 @@
         </Grid>
 
         <Grid x:Name="LocatarioModalOverlayEditar" Visibility="Hidden" Grid.ColumnSpan="2" Margin="0,66,0,0" Panel.ZIndex="3" Background="#80000000">
-            <Border Width="1000" Height="680" Background="White" CornerRadius="10" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="18">
+            <Border Width="1000" Height="680" Style="{StaticResource GlassModal}" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="48"/>
@@ -1702,7 +1791,7 @@
         </Grid>
 
         <Grid x:Name="FiadorModalOverlayCriar" Visibility="Hidden" Grid.ColumnSpan="2" Margin="0,66,0,0" Panel.ZIndex="3" Background="#80000000">
-            <Border Width="1000" Height="680" Background="White" CornerRadius="10" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="18">
+            <Border Width="1000" Height="680" Style="{StaticResource GlassModal}" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="2*"/>
@@ -1819,7 +1908,7 @@
         </Grid>
 
         <Grid x:Name="FiadorModalOverlayEditar" Visibility="Hidden" Grid.ColumnSpan="2" Margin="0,66,0,0" Panel.ZIndex="3" Background="#80000000">
-            <Border Width="1000" Height="680" Background="White" CornerRadius="10" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="18">
+            <Border Width="1000" Height="680" Style="{StaticResource GlassModal}" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="48"/>
@@ -1928,7 +2017,7 @@
         </Grid>
 
         <Grid x:Name="ImovelModalOverlayCriar" Visibility="Hidden" Grid.ColumnSpan="2" Margin="0,66,0,0" Panel.ZIndex="3" Background="#80000000">
-            <Border Width="1000" Height="760" Background="White" CornerRadius="10" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="18">
+            <Border Width="1000" Height="760" Style="{StaticResource GlassModal}" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="522*"/>
@@ -1954,8 +2043,8 @@
                     <ComboBox x:Name="ComboTipoImovel" Width="220" Height="36" Style="{StaticResource ModernComboBox}" Margin="10,122,0,458" Grid.Row="1" HorizontalAlignment="Left"/>
                     <ComboBox x:Name="ComboFinalidade" Width="190" Height="36" Style="{StaticResource ModernComboBox}" Margin="240,122,0,458" Grid.Row="1" HorizontalAlignment="Left" Grid.ColumnSpan="2"/>
                     <!-- Integração CEP desativada: adicionar TextChanged="TxtBoxCep_TextChanged" para reativar -->
-                    <TextBox x:Name="TxtBoxCep" Style="{StaticResource ModernTextBox}" HorizontalAlignment="Left" Margin="450,117,0,0" Grid.Row="1" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Top" Width="160" Grid.ColumnSpan="2"/>
-                    <TextBox x:Name="TxtBoxLogradouro" Style="{StaticResource ModernTextBox}" HorizontalAlignment="Left" Margin="102,117,0,0" Grid.Row="1" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Top" Width="320" Grid.ColumnSpan="2" Grid.Column="1"/>
+                    <TextBox x:Name="TxtBoxCep" Style="{StaticResource ModernTextBox}" HorizontalAlignment="Left" Margin="450,122,0,0" Grid.Row="1" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Top" Width="160" Grid.ColumnSpan="2"/>
+                    <TextBox x:Name="TxtBoxLogradouro" Style="{StaticResource ModernTextBox}" HorizontalAlignment="Left" Margin="102,122,0,0" Grid.Row="1" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Top" Width="320" Grid.ColumnSpan="2" Grid.Column="1"/>
                     <TextBox x:Name="TxtBoxNumero" Style="{StaticResource ModernTextBox}" HorizontalAlignment="Left" Margin="10,197,0,0" Grid.Row="1" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Top" Width="137"/>
                     <TextBox x:Name="TxtBoxPais" Style="{StaticResource ModernTextBox}" HorizontalAlignment="Left" Margin="163,197,0,0" Grid.Row="1" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Top" Width="137"/>
                     <TextBox x:Name="TxtBoxEstado" Style="{StaticResource ModernTextBox}" HorizontalAlignment="Left" Margin="313,197,0,0" Grid.Row="1" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Top" Width="98"/>
@@ -2011,7 +2100,7 @@
         </Grid>
 
         <Grid x:Name="ImoveilModalOverlayCriarFoto" Visibility="Hidden" Grid.ColumnSpan="2" Margin="0,66,0,0" Panel.ZIndex="3" Background="#80000000">
-            <Border Width="1000" Height="680" Background="White" CornerRadius="10" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="18">
+            <Border Width="1000" Height="680" Style="{StaticResource GlassModal}" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="522*"/>
@@ -2038,7 +2127,7 @@
         </Grid>
 
         <Grid x:Name="ImovelModalOverlayEditar" Visibility="Hidden" Grid.ColumnSpan="2" Margin="0,66,0,0" Panel.ZIndex="3" Background="#80000000">
-            <Border Width="1000" Height="760" Background="White" CornerRadius="10" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="18">
+            <Border Width="1000" Height="760" Style="{StaticResource GlassModal}" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="261*"/>
@@ -2063,8 +2152,8 @@
                     <ComboBox x:Name="ComboTipoImovelEditar" Width="220" Height="36" Style="{StaticResource ModernComboBox}" Margin="10,122,0,458" Grid.Row="1" HorizontalAlignment="Left"/>
                     <ComboBox x:Name="ComboFinalidadeEditar" Width="190" Height="36" Style="{StaticResource ModernComboBox}" Margin="240,122,0,458" Grid.Row="1" HorizontalAlignment="Left" Grid.ColumnSpan="2"/>
                     <!-- Integração CEP desativada: adicionar TextChanged="TxtBoxCepEditar_TextChanged" para reativar -->
-                    <TextBox x:Name="TxtBoxCepEditar" Style="{StaticResource ModernTextBox}" HorizontalAlignment="Left" Margin="440,117,0,0" Grid.Row="1" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Top" Width="160" Grid.ColumnSpan="2"/>
-                    <TextBox x:Name="TxtBoxLogradouroEditar" Style="{StaticResource ModernTextBox}" HorizontalAlignment="Left" Margin="92,117,0,0" Grid.Row="1" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Top" Width="340" Grid.Column="1"/>
+                    <TextBox x:Name="TxtBoxCepEditar" Style="{StaticResource ModernTextBox}" HorizontalAlignment="Left" Margin="440,122,0,0" Grid.Row="1" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Top" Width="160" Grid.ColumnSpan="2"/>
+                    <TextBox x:Name="TxtBoxLogradouroEditar" Style="{StaticResource ModernTextBox}" HorizontalAlignment="Left" Margin="92,122,0,0" Grid.Row="1" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Top" Width="340" Grid.Column="1"/>
                     <TextBox x:Name="TxtBoxNumeroEditar" Style="{StaticResource ModernTextBox}" HorizontalAlignment="Left" Margin="10,197,0,0" Grid.Row="1" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Top" Width="137"/>
                     <TextBox x:Name="TxtBoxPaisEditar" Style="{StaticResource ModernTextBox}" HorizontalAlignment="Left" Margin="163,197,0,0" Grid.Row="1" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Top" Width="137"/>
                     <TextBox x:Name="TxtBoxEstadoEditar" Style="{StaticResource ModernTextBox}" HorizontalAlignment="Left" Margin="313,197,0,0" Grid.Row="1" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Top" Width="98"/>
@@ -2121,7 +2210,7 @@
         </Grid>
 
         <Grid x:Name="ImovelFotosModalOverlayCriar" Visibility="Hidden" Grid.ColumnSpan="2" Margin="0,66,0,0" Panel.ZIndex="3" Background="#80000000">
-            <Border Width="1000" Height="680" Background="White" CornerRadius="10" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="18">
+            <Border Width="1000" Height="680" Style="{StaticResource GlassModal}" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="56"/>
@@ -2213,7 +2302,7 @@
         </Grid>
 
         <Grid x:Name="ImovelFotosModalOverlayEditar" Visibility="Hidden" Grid.ColumnSpan="2" Margin="0,66,0,0" Panel.ZIndex="3" Background="#80000000">
-            <Border Width="1000" Height="680" Background="White" CornerRadius="10" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="18">
+            <Border Width="1000" Height="680" Style="{StaticResource GlassModal}" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="56"/>

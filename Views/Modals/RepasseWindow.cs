@@ -62,7 +62,7 @@ namespace Imob.Views.Modals
             _conciliar = CriarBotao("Resolver envio pendente");
             _retomar = CriarBotao("Tentar novamente os não enviados");
             _copiarComprovante = CriarBotao("Copiar comprovante");
-            _transferencia = new TextBox { Width = 220, MaxLength = 128, Margin = new Thickness(4), ToolTip = "Informe o código da transferência após confirmar com o suporte." };
+            _transferencia = new TextBox { Width = 220, Height = App.AlturaCampo, VerticalContentAlignment = VerticalAlignment.Center, MaxLength = 128, Margin = new Thickness(4), ToolTip = "Informe o código da transferência após confirmar com o suporte." };
             botoes.Children.Add(_atualizar);
             botoes.Children.Add(_manual);
             botoes.Children.Add(_copiarComprovante);

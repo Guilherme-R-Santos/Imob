@@ -46,6 +46,17 @@ namespace Imob
             InitializeComponent();
             WindowState = WindowState.Maximized;
             Loaded += MainWindow_Loaded;
+            LayoutUpdated += AtualizarFundoDoVidro;
+        }
+
+        private void AtualizarFundoDoVidro(object sender, EventArgs e)
+        {
+            if (GlassBackdrop.ActualWidth <= 0 || GlassBackdrop.ActualHeight <= 0) return;
+
+            var posicao = GlassBackdrop.TranslatePoint(new Point(0, 0), LoginBackground);
+            var area = new Rect(posicao, new Size(GlassBackdrop.ActualWidth, GlassBackdrop.ActualHeight));
+            var fundo = (VisualBrush)GlassBackdrop.Background;
+            if (fundo.Viewbox != area) fundo.Viewbox = area;
         }
 
         private async void MainWindow_Loaded(object sender, RoutedEventArgs e)

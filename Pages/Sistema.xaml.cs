@@ -1018,6 +1018,7 @@ namespace Imob
 
             InitializeComponent();
             WindowState = WindowState.Maximized;
+            LayoutUpdated += AtualizarFundoDoVidro;
 
             _tokenRefreshTimer = new DispatcherTimer
             {
@@ -1139,6 +1140,22 @@ namespace Imob
                     ret.Fill = new SolidColorBrush(Color.FromRgb(200, 200, 200));
                 }
             };
+        }
+
+        private void AtualizarFundoDoVidro(object sender, EventArgs e)
+        {
+            AtualizarRecorteDoVidro(MenuGlassBackdrop);
+            AtualizarRecorteDoVidro(PanelGlassBackdrop);
+        }
+
+        private void AtualizarRecorteDoVidro(Border vidro)
+        {
+            if (!vidro.IsVisible || vidro.ActualWidth <= 0 || vidro.ActualHeight <= 0) return;
+
+            var posicao = vidro.TranslatePoint(new Point(0, 0), SistemaBackground);
+            var area = new Rect(posicao, new Size(vidro.ActualWidth, vidro.ActualHeight));
+            var fundo = (VisualBrush)vidro.Background;
+            if (fundo.Viewbox != area) fundo.Viewbox = area;
         }
 
         private async void ImoveisTree_MouseDown(object sender, MouseButtonEventArgs e)
