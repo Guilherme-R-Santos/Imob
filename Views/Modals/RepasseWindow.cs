@@ -38,10 +38,11 @@ namespace Imob.Views.Modals
             Title = "Acompanhar repasses";
             Width = 1050;
             Height = 700;
-            MinWidth = 760;
-            MinHeight = 520;
+            MinWidth = 360;
+            MinHeight = 280;
             Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(248, 249, 251));
             WindowStartupLocation = WindowStartupLocation.CenterOwner;
+            TamanhoJanela.AjustarAoProprietario(this);
 
             var painel = new DockPanel { Margin = new Thickness(18) };
             var topo = new StackPanel();
@@ -93,7 +94,9 @@ namespace Imob.Views.Modals
             AdicionarColuna("Comprovante", "ComprovanteDescricao");
             AdicionarColuna("Solicitado em", "CriadoEmLocal");
             painel.Children.Add(_grid);
-            Content = painel;
+            painel.MinWidth = 600;
+            painel.MinHeight = 500;
+            Content = new ScrollViewer { Content = painel, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
 
             _grid.SelectionChanged += (_, _) => AtualizarBotoes();
             _atualizar.Click += async (_, _) => await ExecutarAsync(null);

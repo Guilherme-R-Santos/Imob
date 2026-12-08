@@ -344,7 +344,11 @@
 
     </Window.Resources>
 
-    <Grid HorizontalAlignment="Stretch" Cursor="" ClipToBounds="True">
+    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                  CanContentScroll="False" Focusable="False">
+    <Grid HorizontalAlignment="Stretch" Cursor="" ClipToBounds="True" MinWidth="1280" MinHeight="850"
+          Width="{Binding ViewportWidth, RelativeSource={RelativeSource AncestorType=ScrollViewer}}"
+          Height="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="240"/>
             <ColumnDefinition Width="*"/>
@@ -2394,4 +2398,5 @@
 
         <Image x:Name="fotoCriarAtual" Height="100" Width="100"/>
     </Grid>
+    </ScrollViewer>
 </Window>

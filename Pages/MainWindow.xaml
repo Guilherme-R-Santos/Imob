@@ -128,8 +128,8 @@
 			<Image Source="pack://application:,,,/LogoImob.png" Stretch="None" Opacity="0.35"/>
 		</Grid>
 
-		<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-			<Grid MinHeight="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}">
+		<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+			<Grid MinWidth="320" MinHeight="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}">
 				<Border x:Name="JanelaLogin" MaxWidth="440" HorizontalAlignment="Stretch"
 						VerticalAlignment="Center" Margin="20,32" Background="#99FFFFFF"
 						BorderThickness="1.5" CornerRadius="24">

@@ -19,10 +19,11 @@ namespace Imob.Views.Modals
             Title = manual ? "Revisar repasse" : "Configurar repasses";
             Width = 780;
             Height = 800;
-            MinWidth = 620;
-            MinHeight = 560;
+            MinWidth = 360;
+            MinHeight = 280;
             Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(248, 249, 251));
             WindowStartupLocation = WindowStartupLocation.CenterOwner;
+            TamanhoJanela.AjustarAoProprietario(this);
             AplicarEstilos();
             _automatico.IsChecked = automatico;
             _editor.CarregarContas(conta1, conta2);
@@ -62,7 +63,9 @@ namespace Imob.Views.Modals
             conteudo.Children.Add(ajuda);
             conteudo.Children.Add(_editor);
             painel.Children.Add(new ScrollViewer { Content = conteudo, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled });
-            Content = painel;
+            painel.MinWidth = 500;
+            painel.MinHeight = 460;
+            Content = new ScrollViewer { Content = painel, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         }
 
         private void AplicarEstilos()

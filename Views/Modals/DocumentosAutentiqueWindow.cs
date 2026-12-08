@@ -12,9 +12,10 @@ namespace Imob.Views.Modals
             Title = "Registros de assinatura";
             Width = 700;
             Height = 500;
-            MinWidth = 450;
-            MinHeight = 300;
+            MinWidth = 360;
+            MinHeight = 280;
             WindowStartupLocation = WindowStartupLocation.CenterOwner;
+            TamanhoJanela.AjustarAoProprietario(this);
 
             var texto = new StringBuilder();
             texto.AppendLine($"Contrato: {contrato.Nome} (ID {contrato.Id})");

@@ -23,6 +23,8 @@ O `Imob` é um cliente desktop que centraliza rotinas comuns de imobiliária:
 - montagem e atualização de contratos de locação;
 - geração inicial de contrato em PDF.
 
+Em telas menores ou com escala de exibição elevada, use as barras de rolagem horizontal e vertical da tela principal para acessar os painéis e botões dos formulários. As tabelas e alguns formulários também possuem rolagem própria.
+
 > ⚠️ **Importante:** o projeto está em **desenvolvimento ativo**. Há fluxos já funcionais e outros ainda em evolução/refino.
 
 ---
