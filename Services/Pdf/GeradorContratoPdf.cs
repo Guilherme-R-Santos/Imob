@@ -1,13 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
+using System.Runtime.InteropServices;
 using Imob.Models;
 using Imob.Models.Documentos.Contratos;
 using System.Text;
 using PdfSharp;
 using PdfSharp.Drawing;
 using PdfSharp.Pdf;
-using PdfSharp.Quality;
-using PdfSharp.Snippets.Font;
 using System.Globalization;
 
 namespace Imob.Services.Pdf
@@ -29,12 +31,40 @@ namespace Imob.Services.Pdf
         private static readonly XFont FonteTituloPrincipal = new XFont("Times New Roman", 20, XFontStyleEx.Bold);
         private static readonly XFont FonteRodape = new XFont("Times New Roman", 9, XFontStyleEx.Regular);
         private static readonly XFont FonteMarca = new XFont("Times New Roman", 8, XFontStyleEx.BoldItalic);
+        private static readonly Guid PastaDownloads = new Guid("374DE290-123F-4565-9164-39C4925E467B");
+
+        [DllImport("shell32.dll")]
+        private static extern int SHGetKnownFolderPath(ref Guid folderId, uint flags, IntPtr token, out IntPtr path);
 
         public void CriarContratoLocacao(ContratoDAO contrato)
         {
             using var document = GerarDocumento(contrato);
-            var filename = IOUtility.GetTempFullFileName("Contrato", "pdf");
-            PdfFileUtility.SaveAndShowDocument(document, filename);
+            var folderId = PastaDownloads;
+            Marshal.ThrowExceptionForHR(SHGetKnownFolderPath(ref folderId, 0, IntPtr.Zero, out var path));
+            string pasta;
+            try
+            {
+                pasta = Marshal.PtrToStringUni(path) ?? throw new InvalidOperationException("Não foi possível localizar a pasta Downloads.");
+            }
+            finally
+            {
+                Marshal.FreeCoTaskMem(path);
+            }
+
+            var filename = Path.Combine(pasta, $"Contrato-{contrato.Id}-{Guid.NewGuid():N}.pdf");
+            using (var stream = new FileStream(filename, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                document.Save(stream, false);
+            }
+
+            try
+            {
+                Process.Start(new ProcessStartInfo(filename) { UseShellExecute = true });
+            }
+            catch (Exception ex) when (ex is Win32Exception || ex is InvalidOperationException)
+            {
+                throw new InvalidOperationException($"O contrato foi salvo em {filename}, mas não foi possível abri-lo: {ex.Message}", ex);
+            }
         }
 
         public byte[] GerarContratoLocacao(ContratoDAO contrato)

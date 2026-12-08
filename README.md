@@ -92,7 +92,7 @@ Em telas menores ou com escala de exibição elevada, use as barras de rolagem h
 - Nesta fase, os repasses operam somente em sandbox e dependem de webhook configurado, migrações aplicadas e `Asaas:RepassesHabilitados=true` na API. Respostas 503 indicam indisponibilidade, inclusive ambiente não sandbox ou funcionalidade desabilitada. Credenciais Asaas permanecem exclusivamente no backend; consulte o README da ImobAPI para os requisitos de implantação.
 
 ### 🧾 PDF e assinatura
-- Geração inicial de contrato em PDF via `PDFsharp`.
+- Geração inicial de contrato em PDF via `PDFsharp`. O contrato gerado é salvo na pasta Downloads do usuário com um nome exclusivo e aberto no aplicativo padrão de PDF; o arquivo permanece nessa pasta até ser removido.
 - Configuração de fontes Windows para renderização correta (`WindowsFontResolver`).
 - Na visualização do contrato, **Enviar para assinatura** gera o PDF a partir dos dados salvos e envia à rota `Autentique/CriarDocumento`. Salve alterações antes de enviar.
 - Proprietário, contratantes e fiadores do contrato são convidados por e-mail. As até três testemunhas cadastradas são incluídas automaticamente pela API; seus e-mails devem ser válidos e distintos dos demais signatários.
