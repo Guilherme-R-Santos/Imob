@@ -35,7 +35,7 @@ namespace Imob.Models
         public bool SincronizadoAsaas { get; set; } = true;
         public string ErroSincronizacaoAsaas { get; set; }
 
-        public async Task<int> CadastrarCobranca(HttpClient httpClient)
+        public async Task<Imob.Services.ResultadoCriacao> CadastrarCobranca(HttpClient httpClient)
         {
             var cobrancaJson = new
             {
@@ -52,40 +52,7 @@ namespace Imob.Models
             };
 
             var json = JsonConvert.SerializeObject(cobrancaJson);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
-
-            var response = await httpClient.PostAsync("Cobranca/Criar", content);
-
-            var responseBody = await response.Content.ReadAsStringAsync();
-
-            if (!response.IsSuccessStatusCode)
-            {
-                throw new Exception($"Erro ao cadastrar cobrança: {response.StatusCode} - {responseBody}");
-            }
-
-            if (string.IsNullOrWhiteSpace(responseBody))
-            {
-                throw new Exception("Resposta vazia ao cadastrar cobrança.");
-            }
-
-            try
-            {
-                var obj = JObject.Parse(responseBody);
-                var idToken = obj.SelectToken("id") ?? obj.SelectToken("Id")
-                    ?? obj.SelectToken("cobranca.id") ?? obj.SelectToken("cobranca.Id")
-                    ?? obj.SelectToken("data.id") ?? obj.SelectToken("data.Id");
-
-                if (idToken == null || !int.TryParse(idToken.ToString(), out var createdId))
-                {
-                    throw new Exception("Não foi possível obter o ID da cobrança criada na resposta da API.");
-                }
-
-                return createdId;
-            }
-            catch (JsonException ex)
-            {
-                throw new Exception($"Falha ao interpretar resposta da API: {ex.Message}");
-            }
+            return await Imob.Services.CriacaoIdempotente.EnviarAsync(httpClient, "Cobranca/Criar", Cadastrador.Id, json);
         }
 
         public async Task AtualizarCobranca(int id, HttpClient httpClient)

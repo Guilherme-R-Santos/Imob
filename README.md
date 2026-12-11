@@ -47,6 +47,7 @@ Em telas menores ou com escala de exibição elevada, use as barras de rolagem h
   - cadastrar
   - visualizar/editar
   - inativar
+- No cadastro de pessoas, nome, CPF/CNPJ, nacionalidade, estado civil, e-mail e data de nascimento são obrigatórios. O CPF deve ter 11 dígitos e o CNPJ, 14. Campos obrigatórios não preenchidos são sinalizados em vermelho. Na edição, campos já vazios e não preenchidos durante a sessão não impedem o salvamento por esta validação.
 
 ### 🏘️ Gestão de imóveis
 - Listagem de imóveis com busca.
@@ -57,6 +58,7 @@ Em telas menores ou com escala de exibição elevada, use as barras de rolagem h
   - dados financeiros (valor, IPTU, condomínio etc.)
 - Edição de imóvel.
 - Inativação de imóvel.
+- São obrigatórios proprietário, intenção, tipo, finalidade, CEP, logradouro, número, país, estado, cidade, bairro e metragem. Valor de venda é obrigatório para venda; valor de locação, para locação; ambos para venda/locação. Fotos e os demais campos são opcionais.
 
 ### 🖼️ Gestão de fotos
 - Upload por seletor de arquivos.
@@ -77,16 +79,20 @@ Em telas menores ou com escala de exibição elevada, use as barras de rolagem h
   - fiador (quando aplicável)
   - dados de vigência e vencimento
   - dados de seguro-fiança (quando aplicável)
-  - até três e-mails de testemunhas para assinatura digital
+  - três e-mails de testemunhas para assinatura digital
   - configuração de repasse para até dois destinatários, disponível a administradores
 - Regras de interface para habilitar/desabilitar campos conforme modalidade.
-- Edição de contrato existente; a API recria as cobranças ativas não pagas ao atualizar o contrato.
+- No contrato são obrigatórios nome, tipo, modalidade, objeto, proprietário, imóvel, contratante 1, data de início, prazo, valor, vencimento e os três e-mails de testemunhas. Na cobrança, nome, contrato, tipo, valor e vencimento são obrigatórios.
+- Campos obrigatórios não preenchidos são sinalizados em vermelho ao confirmar. Na edição, a sinalização considera também se o campo estava preenchido ou foi preenchido na sessão; restrições adicionais de formato e da API continuam aplicáveis. A API informada bloqueia a atualização de contratos que tenham histórico de cobranças.
 - Inativação de contrato.
+- A criação de contratos e cobranças envia `Idempotency-Key`. Uma tentativa sem resultado confirmado é guardada localmente por usuário, API e tipo de operação, inclusive após reiniciar o aplicativo. Uma retentativa com os mesmos dados reutiliza a chave; dados alterados ficam bloqueados até a conferência. Consulte os registros e confirme que o processamento terminou antes de liberar manualmente a tentativa: a liberação não apaga registros e uma nova criação pode duplicá-los. A proteção local não impede envios de outro usuário ou computador.
+- Uma cobrança criada localmente, mas não sincronizada com o Asaas, apresenta o aviso devolvido pela API. Consulte a cobrança e use a retentativa de sincronização, em vez de cadastrá-la novamente.
 
 ### 💸 Repasses Pix e TED
 - A API autoriza a configuração e as operações de repasse somente para administradores. O cliente também verifica a permissão e mostra erros de acesso negado; se a verificação estiver indisponível, reabra o formulário antes de salvar.
 - Em contratos e cobranças, **Configurar repasses** permite até dois destinatários `PIX_CHAVE`, `PIX_CONTA` ou `TED`. O primeiro pode ser pré-preenchido com dados cadastrados do proprietário; complete e revise os campos, inclusive tipo da chave, dígito e tipo da conta. A configuração do contrato é copiada para as cobranças geradas.
 - Valores `FIXO` são em reais (50 = R$ 50,00; até duas casas decimais). `PERCENTUAL` usa o valor líquido (50 = 50%; até quatro casas); a soma dos percentuais não pode exceder 100%. A API arredonda os percentuais para centavos e não permite que o total fixo e percentual ultrapasse o líquido.
+- Cada destinatário ativo exige modalidade, tipo e valor. Pix por chave exige tipo e chave Pix; Pix por conta e TED exigem os dados bancários indicados. Para conciliar um envio pendente, informe o código fornecido pelo suporte.
 - O repasse automático requer a opção habilitada e pelo menos um destinatário válido; é iniciado após o processamento do webhook `PAYMENT_RECEIVED` com valor líquido. O manual exige cobrança ativa e recebida no Asaas e webhook processado; permite revisar até dois destinatários antes da confirmação. Há uma solicitação por cobrança Asaas. O retorno 202 significa apenas registro para processamento, não conclusão.
 - **Acompanhar repasses** consulta registros locais por cobrança. Cada destinatário é processado separadamente; somente `DONE` indica conclusão. `INCERTO` ou `ENVIANDO` interrompido requer investigação no Asaas e conciliação com o ID da transferência. `BLOQUEADO` local só pode ser retomado após confirmar que não houve envio e corrigir a causa. Estornos, contestações ou problemas em repasse anterior podem impedir o envio. Nunca reenvie automaticamente após falha ou timeout.
 - Nesta fase, os repasses operam somente em sandbox e dependem de webhook configurado, migrações aplicadas e `Asaas:RepassesHabilitados=true` na API. Respostas 503 indicam indisponibilidade, inclusive ambiente não sandbox ou funcionalidade desabilitada. Credenciais Asaas permanecem exclusivamente no backend; consulte o README da ImobAPI para os requisitos de implantação.
@@ -95,7 +101,7 @@ Em telas menores ou com escala de exibição elevada, use as barras de rolagem h
 - Geração inicial de contrato em PDF via `PDFsharp`. O contrato gerado é salvo na pasta Downloads do usuário com um nome exclusivo e aberto no aplicativo padrão de PDF; o arquivo permanece nessa pasta até ser removido.
 - Configuração de fontes Windows para renderização correta (`WindowsFontResolver`).
 - Na visualização do contrato, **Enviar para assinatura** gera o PDF a partir dos dados salvos e envia à rota `Autentique/CriarDocumento`. Salve alterações antes de enviar.
-- Proprietário, contratantes e fiadores do contrato são convidados por e-mail. As até três testemunhas cadastradas são incluídas automaticamente pela API; seus e-mails devem ser válidos e distintos dos demais signatários.
+- Proprietário, contratantes e fiadores do contrato são convidados por e-mail. As testemunhas cadastradas são incluídas automaticamente pela API; seus e-mails devem ser válidos e distintos dos demais signatários. Novos contratos exigem três testemunhas na interface.
 - A API limita o PDF a 20 MiB; o limite da Autentique depende do plano (5 MB no gratuito e 20 MB no profissional). O sandbox e a chave são configurados exclusivamente na API.
 - A consulta de registros mostra dados salvos na API, não o status atual na Autentique; não há webhook de atualização em tempo real.
 - **Baixar contrato da Autentique**, na visualização do contrato, obtém o PDF disponível pela ImobAPI e permite escolher onde salvá-lo. O arquivo não comprova que todas as assinaturas foram concluídas. Documentos de sandbox são temporários e podem ser apagados após alguns dias.

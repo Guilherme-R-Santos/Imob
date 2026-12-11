@@ -22,6 +22,8 @@ namespace Imob.Views
             painel.Children.Add(editores[1].Raiz);
             painel.Children.Add(mensagem);
             Content = painel;
+            foreach (var editor in editores)
+                editor.AoAtivar(() => { foreach (var item in editores) item.MarcarInclusaoObrigatoria(false); });
         }
 
         /// <summary>Substitui o conteúdo do editor. Uma conta nula desativa o respectivo destinatário.</summary>
@@ -29,6 +31,7 @@ namespace Imob.Views
         {
             editores[0].Carregar(primeira);
             editores[1].Carregar(segunda);
+            foreach (var editor in editores) editor.MarcarInclusaoObrigatoria(false);
             mensagem.Text = string.Empty;
         }
 
@@ -45,14 +48,21 @@ namespace Imob.Views
         {
             primeira = segunda = null;
             erro = null;
-            if (!editores[0].TryObter(out primeira, out erro) || !editores[1].TryObter(out segunda, out erro))
+            if (!exigirAoMenosUma) foreach (var editor in editores) editor.MarcarInclusaoObrigatoria(false);
+            bool primeiroValido = editores[0].TryObter(out primeira, out var erro1);
+            bool segundoValido = editores[1].TryObter(out segunda, out var erro2);
+            if (!primeiroValido || !segundoValido)
             {
+                erro = string.Join("\n", new[] { erro1, erro2 }.Where(texto => !string.IsNullOrEmpty(texto)));
                 primeira = segunda = null;
                 mensagem.Text = erro;
                 return false;
             }
             if (exigirAoMenosUma && primeira == null && segunda == null)
+            {
+                foreach (var editor in editores) editor.MarcarInclusaoObrigatoria(true);
                 erro = "Informe ao menos um destinatário.";
+            }
             else if ((primeira?.TipoValor == "PERCENTUAL" ? primeira.Valor : 0m) +
                      (segunda?.TipoValor == "PERCENTUAL" ? segunda.Valor : 0m) > 100m)
                 erro = "A soma dos percentuais de repasse não pode ultrapassar 100%.";
@@ -83,6 +93,7 @@ namespace Imob.Views
             private readonly TextBox agencia = new TextBox();
             private readonly TextBox conta = new TextBox();
             private readonly TextBox digito = new TextBox();
+            private readonly System.Collections.Generic.Dictionary<Control, Label> rotulos = new();
             public GroupBox Raiz { get; }
 
             public EditorConta(int numero)
@@ -113,6 +124,24 @@ namespace Imob.Views
                 Atualizar();
             }
 
+            public void AoAtivar(Action acao) => ativo.Checked += (_, _) => acao();
+
+            public void MarcarInclusaoObrigatoria(bool marcar)
+            {
+                if (marcar)
+                {
+                    ativo.Foreground = Brushes.Firebrick;
+                    ativo.BorderBrush = Brushes.Firebrick;
+                    ativo.BorderThickness = new Thickness(2);
+                }
+                else
+                {
+                    ativo.ClearValue(Control.ForegroundProperty);
+                    ativo.ClearValue(Control.BorderBrushProperty);
+                    ativo.ClearValue(Control.BorderThicknessProperty);
+                }
+            }
+
             private static ComboBox Combo(params (string Texto, string Valor)[] opcoes)
             {
                 var combo = new ComboBox { SelectedValuePath = "Tag" };
@@ -132,10 +161,31 @@ namespace Imob.Views
             }
 
             private static string Selecionado(ComboBox combo) => combo.SelectedValue as string;
-            private static void Campo(Panel painel, string legenda, Control controle)
+            private void Campo(Panel painel, string legenda, Control controle)
             {
-                painel.Children.Add(new Label { Content = legenda, Target = controle, Padding = new Thickness(0), Margin = new Thickness(0, 5, 0, 2) });
+                var obrigatorio = controle != nascimento;
+                var rotulo = new Label { Content = legenda + (obrigatorio ? "*" : ""), Target = controle, Padding = new Thickness(0), Margin = new Thickness(0, 5, 0, 2) };
+                rotulos.Add(controle, rotulo);
+                painel.Children.Add(rotulo);
                 painel.Children.Add(controle);
+                if (controle is TextBox texto) texto.TextChanged += (_, _) => { if (!string.IsNullOrWhiteSpace(texto.Text)) Limpar(controle); };
+                else if (controle is ComboBox combo) combo.SelectionChanged += (_, _) => { if (combo.SelectedItem != null) Limpar(controle); };
+            }
+
+            private void Limpar(Control controle)
+            {
+                controle.ClearValue(Control.BorderBrushProperty);
+                controle.ClearValue(Control.BorderThicknessProperty);
+                rotulos[controle].ClearValue(Control.ForegroundProperty);
+            }
+
+            private bool MarcarSeVazio(Control controle, bool vazio)
+            {
+                if (!vazio) { Limpar(controle); return false; }
+                controle.BorderBrush = Brushes.Firebrick;
+                controle.BorderThickness = new Thickness(2);
+                rotulos[controle].Foreground = Brushes.Firebrick;
+                return true;
             }
 
             private void Atualizar()
@@ -143,6 +193,9 @@ namespace Imob.Views
                 campos.IsEnabled = ativo.IsChecked == true;
                 pix.Visibility = Selecionado(modalidade) == "PIX_CHAVE" ? Visibility.Visible : Visibility.Collapsed;
                 banco.Visibility = Selecionado(modalidade) == "PIX_CONTA" || Selecionado(modalidade) == "TED" ? Visibility.Visible : Visibility.Collapsed;
+                if (ativo.IsChecked != true) foreach (var controle in rotulos.Keys) Limpar(controle);
+                if (pix.Visibility != Visibility.Visible) { Limpar(tipoChave); Limpar(chave); }
+                if (banco.Visibility != Visibility.Visible) foreach (var controle in new Control[] { codigoBanco, titular, documento, agencia, conta, digito, tipoConta }) Limpar(controle);
             }
 
             public void Carregar(ContaRepasse modelo)
@@ -188,6 +241,21 @@ namespace Imob.Views
                 if (ativo.IsChecked != true) return true;
                 string modalidadeSelecionada = Selecionado(modalidade);
                 string tipoSelecionado = Selecionado(tipoValor);
+                bool faltando = MarcarSeVazio(modalidade, modalidade.SelectedItem == null);
+                faltando |= MarcarSeVazio(tipoValor, tipoValor.SelectedItem == null);
+                faltando |= MarcarSeVazio(valor, string.IsNullOrWhiteSpace(valor.Text));
+                if (modalidadeSelecionada == "PIX_CHAVE")
+                {
+                    faltando |= MarcarSeVazio(tipoChave, tipoChave.SelectedItem == null);
+                    faltando |= MarcarSeVazio(chave, string.IsNullOrWhiteSpace(chave.Text));
+                }
+                else if (modalidadeSelecionada == "PIX_CONTA" || modalidadeSelecionada == "TED")
+                {
+                    foreach (var campo in new[] { codigoBanco, titular, documento, agencia, conta, digito })
+                        faltando |= MarcarSeVazio(campo, string.IsNullOrWhiteSpace(campo.Text));
+                    faltando |= MarcarSeVazio(tipoConta, tipoConta.SelectedItem == null);
+                }
+                if (faltando) { erro = $"Destinatário {numero}: preencha os campos obrigatórios. (*)"; return false; }
                 string falha = null;
                 decimal quantia = 0;
                 DateTime data;

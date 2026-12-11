@@ -53,7 +53,7 @@ namespace Imob.Models
             }
         }
 
-        public async Task<int> CadastrarContrato(HttpClient httpClient)
+        public async Task<Imob.Services.ResultadoCriacao> CadastrarContrato(HttpClient httpClient)
         {
             var contratoJson = new System.Collections.Generic.Dictionary<string, object>
             {
@@ -106,37 +106,7 @@ namespace Imob.Models
             }
 
             var json = JsonConvert.SerializeObject(contratoJson);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
-
-            var response = await httpClient.PostAsync("Contrato/Criar", content);
-
-            if (!response.IsSuccessStatusCode)
-            {
-                var respBody = await response.Content.ReadAsStringAsync();
-                throw new Exception($"Erro ao cadastrar contrato: {response.StatusCode} - {respBody}");
-            }
-
-            var responseBody = await response.Content.ReadAsStringAsync();
-            if (string.IsNullOrWhiteSpace(responseBody))
-            {
-                throw new Exception("Resposta vazia ao cadastrar contrato.");
-            }
-
-            try
-            {
-                var obj = JObject.Parse(responseBody);
-                var idToken = obj.SelectToken("id") ?? obj.SelectToken("Id") ?? obj.SelectToken("data.id") ?? obj.SelectToken("data.Id");
-                if (idToken == null || !int.TryParse(idToken.ToString(), out var createdId))
-                {
-                    throw new Exception("Não foi possível obter o ID do contrato criado na resposta da API.");
-                }
-
-                return createdId;
-            }
-            catch (JsonException ex)
-            {
-                throw new Exception($"Falha ao interpretar resposta da API: {ex.Message}");
-            }
+            return await Imob.Services.CriacaoIdempotente.EnviarAsync(httpClient, "Contrato/Criar", Cadastrador.Id, json);
         }
 
         public async Task AtualizarContrato(int id, HttpClient httpClient)

@@ -1013,10 +1013,40 @@ namespace Imob
 
         // Funções auxilires Fim
 
+        private readonly Views.ValidacaoCadastroPessoa _validacaoProprietarioCriar;
+        private readonly Views.ValidacaoCadastroPessoa _validacaoProprietarioEditar;
+        private readonly Views.ValidacaoCadastroPessoa _validacaoLocatarioCriar;
+        private readonly Views.ValidacaoCadastroPessoa _validacaoLocatarioEditar;
+        private readonly Views.ValidacaoCadastroPessoa _validacaoFiadorCriar;
+        private readonly Views.ValidacaoCadastroPessoa _validacaoFiadorEditar;
+        private readonly Views.ValidacaoCadastroPessoa _validacaoTestemunhasCriar;
+        private readonly Views.ValidacaoCadastroPessoa _validacaoTestemunhasEditar;
+        private readonly Views.ValidacaoModal _validacaoImovelCriar, _validacaoImovelEditar;
+        private readonly Views.ValidacaoModal _validacaoContratoCriar, _validacaoContratoEditar;
+        private readonly Views.ValidacaoModal _validacaoCobrancaCriar, _validacaoCobrancaEditar;
+
         public Sistema()
         {
 
             InitializeComponent();
+            _validacaoProprietarioCriar = new(ProprietarioModalOverlayCriar, false, TxtProprietarioNomeCriar, TxtProprietarioCpfCnpjCriar, TxtProprietarioNacionalidadeCriar, TxtProprietarioEstadoCivilCriar, TxtProprietarioEmailCriar, DpProprietarioNascimentoCriar);
+            _validacaoProprietarioEditar = new(ProprietarioModalOverlayEditar, true, TxtProprietarioNomeEditar, TxtProprietarioCpfCnpjEditar, TxtProprietarioNacionalidadeEditar, TxtProprietarioEstadoCivilEditar, TxtProprietarioEmailEditar, DpProprietarioNascimentoEditar);
+            _validacaoLocatarioCriar = new(LocatarioModalOverlayCriar, false, TxtLocatarioNomeCriar, TxtLocatarioCpfCnpjCriar, TxtLocatarioNacionalidadeCriar, TxtLocatarioEstadoCivilCriar, TxtLocatarioEmailCriar, DpLocatarioNascimentoCriar);
+            _validacaoLocatarioEditar = new(LocatarioModalOverlayEditar, true, TxtLocatarioNomeEditar, TxtLocatarioCpfCnpjEditar, TxtLocatarioNacionalidadeEditar, TxtLocatarioEstadoCivilEditar, TxtLocatarioEmailEditar, DpLocatarioNascimentoEditar);
+            _validacaoFiadorCriar = new(FiadorModalOverlayCriar, false, TxtFiadorNomeCriar, TxtFiadorCpfCnpjCriar, TxtFiadorNacionalidadeCriar, TxtFiadorEstadoCivilCriar, TxtFiadorEmailCriar, DpFiadorNascimentoCriar);
+            _validacaoFiadorEditar = new(FiadorModalOverlayEditar, true, TxtFiadorNomeEditar, TxtFiadorCpfCnpjEditar, TxtFiadorNacionalidadeEditar, TxtFiadorEstadoCivilEditar, TxtFiadorEmailEditar, DpFiadorNascimentoEditar);
+            _validacaoTestemunhasCriar = new(ContratoModalOverlayCriar, false, TxtContratoTestemunha1Criar, TxtContratoTestemunha2Criar, TxtContratoTestemunha3Criar);
+            _validacaoTestemunhasEditar = new(ContratoModalOverlayVisualizar, true, TxtContratoTestemunha1Visualizar, TxtContratoTestemunha2Visualizar, TxtContratoTestemunha3Visualizar);
+            _validacaoImovelCriar = new(ImovelModalOverlayCriar, false, (ComboProprietarios, "Proprietário"), (ComboIntencao, "Intenção"), (ComboTipoImovel, "Tipo do imóvel"), (ComboFinalidade, "Finalidade"), (TxtBoxCep, "CEP"), (TxtBoxLogradouro, "Logradouro"), (TxtBoxNumero, "Número"), (TxtBoxPais, "País"), (TxtBoxEstado, "Estado"), (TxtBoxCidade, "Cidade"), (TxtBoxBairro, "Bairro"), (TxtBoxMetragem, "Metragem"), (TxtBoxValorVenda, "Valor Venda"), (TxtBoxValorLocacao, "Valor Locação"));
+            _validacaoImovelEditar = new(ImovelModalOverlayEditar, true, (ComboProprietariosEditar, "Proprietário"), (ComboIntencaoEditar, "Intenção"), (ComboTipoImovelEditar, "Tipo do imóvel"), (ComboFinalidadeEditar, "Finalidade"), (TxtBoxCepEditar, "CEP"), (TxtBoxLogradouroEditar, "Logradouro"), (TxtBoxNumeroEditar, "Número"), (TxtBoxPaisEditar, "País"), (TxtBoxEstadoEditar, "Estado"), (TxtBoxCidadeEditar, "Cidade"), (TxtBoxBairroEditar, "Bairro"), (TxtBoxMetragemEditar, "Metragem"), (TxtBoxValorVendaEditar, "Valor Venda"), (TxtBoxValorLocacaoEditar, "Valor Locação"));
+            _validacaoContratoCriar = new(ContratoModalOverlayCriar, false, (TxtContratoNomeCriar, "Nome"), (ComboTipoContratoCriar, "Tipo de Contrato"), (ComboModalidadeContratoCriar, "Modalidade"), (ComboObjetoContratoCriar, "Objeto do Contrato"), (ComboContratoProprietarioCriar, "Proprietário"), (ComboContratoImovelCriar, "Imóvel"), (ComboContratoContratante1Criar, "Contratante 1"), (DpContratoDataInicioCriar, "Data Início"), (TxtContratoPrazoMesesCriar, "Prazo (meses)"), (TxtContratoValorCriar, "Valor do Contrato"), (DpContratoVencimentoCriar, "Vencimento (dia)"));
+            _validacaoContratoEditar = new(ContratoModalOverlayVisualizar, true, (TxtContratoNomeVisualizar, "Nome"), (ComboTipoContratoVisualizar, "Tipo de Contrato"), (ComboModalidadeContratoVisualizar, "Modalidade"), (ComboObjetoContratoVisualizar, "Objeto do Contrato"), (ComboContratoProprietarioVisualizar, "Proprietário"), (ComboContratoImovelVisualizar, "Imóvel"), (ComboContratoContratante1Visualizar, "Contratante 1"), (DpContratoDataInicioVisualizar, "Data Início"), (TxtContratoPrazoMesesVisualizar, "Prazo (meses)"), (TxtContratoValorVisualizar, "Valor do Contrato"), (TxtContratoVencimentoVisualizar, "Vencimento (dia)"));
+            _validacaoCobrancaCriar = new(CobrancaModalOverlayCriar, false, (TxtCobrancaNomeCriar, "Nome"), (ComboCobrancaContratoCriar, "Contrato"), (ComboTipoCobrancaCriar, "Tipo de Cobrança"), (TxtCobrancaValorCriar, "Valor"), (DpCobrancaVencimentoCriar, "Vencimento"));
+            _validacaoCobrancaEditar = new(CobrancaModalOverlayVisualizar, true, (TxtCobrancaNomeVisualizar, "Nome"), (ComboCobrancaContratoVisualizar, "Contrato"), (ComboTipoCobrancaVisualizar, "Tipo de Cobrança"), (TxtCobrancaValorVisualizar, "Valor"), (DpCobrancaVencimentoVisualizar, "Vencimento"));
+            ComboIntencao.SelectionChanged += (_, _) => AtualizarObrigatoriedadeValoresImovel(_validacaoImovelCriar, ComboIntencao, TxtBoxValorVenda, TxtBoxValorLocacao);
+            ComboIntencaoEditar.SelectionChanged += (_, _) => AtualizarObrigatoriedadeValoresImovel(_validacaoImovelEditar, ComboIntencaoEditar, TxtBoxValorVendaEditar, TxtBoxValorLocacaoEditar);
+            AtualizarObrigatoriedadeValoresImovel(_validacaoImovelCriar, ComboIntencao, TxtBoxValorVenda, TxtBoxValorLocacao);
+            AtualizarObrigatoriedadeValoresImovel(_validacaoImovelEditar, ComboIntencaoEditar, TxtBoxValorVendaEditar, TxtBoxValorLocacaoEditar);
             WindowState = WindowState.Maximized;
             LayoutUpdated += AtualizarFundoDoVidro;
 
@@ -1261,8 +1291,43 @@ namespace Imob
             return string.IsNullOrWhiteSpace(texto) || int.TryParse(texto, out valor);
         }
 
+        private static bool TryParseDecimalOpcional(string texto, out decimal? valor)
+        {
+            valor = null;
+            if (string.IsNullOrWhiteSpace(texto)) return true;
+            if (!decimal.TryParse(texto, out var convertido)) return false;
+            valor = convertido;
+            return true;
+        }
+
+        private static void AtualizarObrigatoriedadeValoresImovel(Views.ValidacaoModal validacao, ComboBox intencao, TextBox venda, TextBox locacao)
+        {
+            var texto = (intencao.SelectedItem as string)?.Trim();
+            validacao.DefinirObrigatorio(venda, texto != null && texto.IndexOf("venda", StringComparison.OrdinalIgnoreCase) >= 0);
+            validacao.DefinirObrigatorio(locacao, texto != null && texto.IndexOf("locação", StringComparison.OrdinalIgnoreCase) >= 0);
+        }
+
+        private static bool ValidarImovelObrigatorio(Views.ValidacaoModal validacao, ComboBox intencao, TextBox venda, TextBox locacao)
+        {
+            var texto = (intencao.SelectedItem as string)?.Trim();
+            bool exigeVenda = texto != null && texto.IndexOf("venda", StringComparison.OrdinalIgnoreCase) >= 0;
+            bool exigeLocacao = texto != null && texto.IndexOf("locação", StringComparison.OrdinalIgnoreCase) >= 0;
+            var ignorados = new List<Control>();
+            if (!exigeVenda) ignorados.Add(venda);
+            if (!exigeLocacao) ignorados.Add(locacao);
+            bool valido = validacao.Validar(ignorados.ToArray());
+            if (!valido) MessageBox.Show("Por favor, preencha os campos obrigatórios. (*)", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+            if (texto != null && !exigeVenda && !exigeLocacao)
+            {
+                MessageBox.Show("Intenção não reconhecida para validação de valores: " + texto, "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+                return false;
+            }
+            return valido;
+        }
+
         private async void CadastrarImovelBanco(object sender, RoutedEventArgs e)
         {
+            if (!ValidarImovelObrigatorio(_validacaoImovelCriar, ComboIntencao, TxtBoxValorVenda, TxtBoxValorLocacao)) return;
             var clienteSelecionado = ComboProprietarios.SelectedItem as string;
             var intencaoSelecionada = ComboIntencao.SelectedItem as string;
             var tipoImovelSelecionado = ComboTipoImovel.SelectedItem as string;
@@ -1284,11 +1349,6 @@ namespace Imob
                 return;
             }
 
-            if (TxtBoxValorLocacao.Text == "" && TxtBoxValorVenda.Text == "")
-            {
-                MessageBox.Show("Por favor, preencha pelo menos um dos campos de valor: Valor de Venda ou Valor de Locação.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
             if (!int.TryParse(TxtBoxMetragem.Text, out int metragem))
             {
                 MessageBox.Show("Metragem inválida.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -1754,14 +1814,36 @@ namespace Imob
             CobrancaModalOverlayCriar.Visibility = Visibility.Hidden;
         }
 
+        private void InformarCriacaoPendente(Imob.Services.CriacaoPendenteException erro)
+        {
+            MessageBox.Show(this, erro.Message, "Criação não confirmada", MessageBoxButton.OK, MessageBoxImage.Warning);
+            if (!erro.PodeLiberar) return;
+            if (MessageBox.Show(this, "Somente após consultar os registros e confirmar que a tentativa anterior terminou, você pode liberar uma nova criação. Isso não apaga nem verifica nenhum registro na API. Liberar a tentativa pendente?", "Conciliação manual", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+            try
+            {
+                Imob.Services.CriacaoIdempotente.LiberarAposConferencia(erro);
+                MessageBox.Show(this, "Tentativa liberada. Nenhuma nova criação foi enviada.", "Conciliação manual", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is InvalidOperationException || ex is JsonException)
+            {
+                MessageBox.Show(this, "Não foi possível liberar a tentativa: " + ex.Message, "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
         private async void BtnSalvarCobrancaCriar_Click(object sender, RoutedEventArgs e)
         {
-            if (!PodeSalvarRepasse(_repasseCobrancaCriar)) return;
             string nomeCobranca = TxtCobrancaNomeCriar.Text;
             ContratoDAO contratoSelecionado = ComboCobrancaContratoCriar.SelectedItem as ContratoDAO;
             TipoCobrancaDAO tipoCobrancaSelecionado = ComboTipoCobrancaCriar.SelectedItem as TipoCobrancaDAO;
             DateTime? vencimento = DpCobrancaVencimentoCriar.SelectedDate;
             var valorTexto = TxtCobrancaValorCriar.Text;
+
+            if (!_validacaoCobrancaCriar.Validar())
+            {
+                MessageBox.Show("Por favor, preencha todos os campos obrigatórios. (*)", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            if (!PodeSalvarRepasse(_repasseCobrancaCriar)) return;
 
             if (string.IsNullOrEmpty(nomeCobranca) ||
                 contratoSelecionado == null ||
@@ -1792,21 +1874,33 @@ namespace Imob
                 ComprovanteEnviado = ChkCobrancaComprovanteEnviadoCriar.IsChecked == true
             };
 
+            Imob.Services.ResultadoCriacao resultado;
+            BtnSalvarCobrancaCriar.IsEnabled = false;
+            BtnFecharModalCobrancaCriar.IsEnabled = false;
             try
             {
-                await cobranca.CadastrarCobranca(HttpClientFixo);
-
-                MessageBox.Show("Cobrança cadastrada com sucesso!", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
-
-                LimparCamposCobrancaCriar();
-                CobrancaModalOverlayCriar.Visibility = Visibility.Hidden;
-
-                await AdicionarItensGridCobrancas();
+                resultado = await cobranca.CadastrarCobranca(HttpClientFixo);
+            }
+            catch (Imob.Services.CriacaoPendenteException ex)
+            {
+                InformarCriacaoPendente(ex);
+                return;
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Erro ao cadastrar cobrança: " + ex.Message, "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
             }
+            finally
+            {
+                BtnSalvarCobrancaCriar.IsEnabled = true;
+                BtnFecharModalCobrancaCriar.IsEnabled = true;
+            }
+
+            MessageBox.Show(resultado.Aviso ?? "Cobrança cadastrada com sucesso!", resultado.Aviso == null ? "Sucesso" : "Atenção", MessageBoxButton.OK, resultado.Aviso == null ? MessageBoxImage.Information : MessageBoxImage.Warning);
+            LimparCamposCobrancaCriar();
+            CobrancaModalOverlayCriar.Visibility = Visibility.Hidden;
+            await AdicionarItensGridCobrancas();
         }
 
         private async void BtnVisualizarCobranca_Click(object sender, RoutedEventArgs e)
@@ -1874,7 +1968,6 @@ namespace Imob
 
         private async void BtnSalvarCobrancaVisualizar_Click(object sender, RoutedEventArgs e)
         {
-            if (!PodeSalvarRepasse(_repasseCobrancaVisualizar)) return;
             if (CobrancaModalOverlayVisualizar.Tag is not int id)
             {
                 MessageBox.Show("Nenhuma cobrança selecionada.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -1886,6 +1979,13 @@ namespace Imob
             TipoCobrancaDAO tipoCobrancaSelecionado = ComboTipoCobrancaVisualizar.SelectedItem as TipoCobrancaDAO;
             DateTime? vencimento = DpCobrancaVencimentoVisualizar.SelectedDate;
             var valorTexto = TxtCobrancaValorVisualizar.Text;
+
+            if (!_validacaoCobrancaEditar.Validar())
+            {
+                MessageBox.Show("Por favor, preencha todos os campos obrigatórios. (*)", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            if (!PodeSalvarRepasse(_repasseCobrancaVisualizar)) return;
 
             if (string.IsNullOrEmpty(nomeCobranca) ||
                 contratoSelecionado == null ||
@@ -2500,10 +2600,10 @@ namespace Imob
                 ComboFinalidadeEditar.Items.Add(finalidade.Nome.ToString());
             }
 
-            ComboProprietariosEditar.Text = imovelSelecionado.NomeProprietario;
-            ComboIntencaoEditar.Text = imovelSelecionado.NomeIntencao;
-            ComboTipoImovelEditar.Text = imovelSelecionado.NomeTipoImovel;
-            ComboFinalidadeEditar.Text = imovelSelecionado.NomeFinalidade;
+            ComboProprietariosEditar.SelectedItem = imovelSelecionado.NomeProprietario;
+            ComboIntencaoEditar.SelectedItem = imovelSelecionado.NomeIntencao;
+            ComboTipoImovelEditar.SelectedItem = imovelSelecionado.NomeTipoImovel;
+            ComboFinalidadeEditar.SelectedItem = imovelSelecionado.NomeFinalidade;
             TxtBoxCepEditar.Text = imovelSelecionado.Cep;
             TxtBoxLogradouroEditar.Text = imovelSelecionado.Logradouro;
             TxtBoxNumeroEditar.Text = Convert.ToInt32(imovelSelecionado.Numero).ToString();
@@ -2536,6 +2636,7 @@ namespace Imob
         {
             ImovelDAO imovelSelecionado = ((ImovelDAO)ImoveisDataGrid.SelectedItem);
             ImovelDTO imovelAtualizado = new ImovelDTO();
+            if (!ValidarImovelObrigatorio(_validacaoImovelEditar, ComboIntencaoEditar, TxtBoxValorVendaEditar, TxtBoxValorLocacaoEditar)) return;
 
             if (!double.TryParse(TxtBoxMetragemEditar.Text, out double metragem))
             {
@@ -2573,31 +2674,31 @@ namespace Imob
                 return;
             }
 
-            if (!double.TryParse(TxtBoxValorVendaEditar.Text, out double valorVenda))
+            if (!TryParseDecimalOpcional(TxtBoxValorVendaEditar.Text, out decimal? valorVenda))
             {
                 MessageBox.Show("Valor de venda inválido.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
-            if (!double.TryParse(TxtBoxValorLocacaoEditar.Text, out double valorLocacao))
+            if (!TryParseDecimalOpcional(TxtBoxValorLocacaoEditar.Text, out decimal? valorLocacao))
             {
                 MessageBox.Show("Valor de locação inválido.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
-            if (!double.TryParse(TxtBoxIptuEditar.Text, out double iptu))
+            if (!TryParseDecimalOpcional(TxtBoxIptuEditar.Text, out decimal? iptu))
             {
                 MessageBox.Show("IPTU inválido.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
-            if (!double.TryParse(TxtBoxTaxaIncendioEditar.Text, out double taxaIncendio))
+            if (!TryParseDecimalOpcional(TxtBoxTaxaIncendioEditar.Text, out decimal? taxaIncendio))
             {
                 MessageBox.Show("Taxa de Incêndio inválida.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
-            if (!double.TryParse(TxtBoxForoEditar.Text, out double foro))
+            if (!TryParseDecimalOpcional(TxtBoxForoEditar.Text, out decimal? foro))
             {
                 MessageBox.Show("Foro inválido.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
@@ -2609,17 +2710,17 @@ namespace Imob
                 return;
             }
 
-            if (!double.TryParse(TxtBoxCondominioEditar.Text, out double condominio))
+            if (!TryParseDecimalOpcional(TxtBoxCondominioEditar.Text, out decimal? condominio))
             {
                 MessageBox.Show("Valor de Condomínio inválido.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
-            imovelAtualizado.TaxaIncendio = Convert.ToDecimal(TxtBoxTaxaIncendioEditar.Text);
-            imovelAtualizado.Foro = Convert.ToDecimal(TxtBoxForoEditar.Text);
-            imovelAtualizado.Iptu = Convert.ToDecimal(TxtBoxIptuEditar.Text);
-            imovelAtualizado.ValorVenda = Convert.ToDecimal(TxtBoxValorVendaEditar.Text);
-            imovelAtualizado.ValorLocacao = Convert.ToDecimal(TxtBoxValorLocacaoEditar.Text);
+            imovelAtualizado.TaxaIncendio = taxaIncendio;
+            imovelAtualizado.Foro = foro;
+            imovelAtualizado.Iptu = iptu;
+            imovelAtualizado.ValorVenda = valorVenda ?? 0;
+            imovelAtualizado.ValorLocacao = valorLocacao ?? 0;
             imovelAtualizado.Metragem = Convert.ToDecimal(TxtBoxMetragemEditar.Text);
             imovelAtualizado.Quartos = quartos;
             imovelAtualizado.Banheiros = banheiros;
@@ -2628,7 +2729,7 @@ namespace Imob
             imovelAtualizado.Andares = andares;
             imovelAtualizado.Descricao = TxtBoxDescricaoEditar.Text;
             imovelAtualizado.Observacao = TxtBoxObservacoesEditar.Text;
-            imovelAtualizado.Condominio = Convert.ToDecimal(TxtBoxCondominioEditar.Text);
+            imovelAtualizado.Condominio = condominio;
             imovelAtualizado.Complemento = TxtBoxComplementoEditar.Text;
             imovelAtualizado.Bairro = TxtBoxBairroEditar.Text;
             imovelAtualizado.Cidade = TxtBoxCidadeEditar.Text;
@@ -2749,12 +2850,7 @@ namespace Imob
 
         private async void BtnSalvarFiadorCriar_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(TxtFiadorNomeCriar.Text) ||
-                string.IsNullOrWhiteSpace(TxtFiadorCpfCnpjCriar.Text))
-            {
-                MessageBox.Show("Por favor, preencha os campos obrigatórios. (*)", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
+            if (!_validacaoFiadorCriar.Validar()) return;
 
             DateTime? dataNascimento = null;
             if (!string.IsNullOrWhiteSpace(DpFiadorNascimentoCriar.Text))
@@ -2866,12 +2962,7 @@ namespace Imob
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(TxtFiadorNomeEditar.Text) ||
-                string.IsNullOrWhiteSpace(TxtFiadorCpfCnpjEditar.Text))
-            {
-                MessageBox.Show("Por favor, preencha os campos obrigatórios. (*)", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
+            if (!_validacaoFiadorEditar.Validar()) return;
 
             DateTime? dataNascimento = null;
             if (!string.IsNullOrWhiteSpace(DpFiadorNascimentoEditar.Text))
@@ -3049,12 +3140,7 @@ namespace Imob
 
         private async void BtnSalvarLocatarioCriar_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(TxtLocatarioNomeCriar.Text) ||
-                string.IsNullOrWhiteSpace(TxtLocatarioCpfCnpjCriar.Text))
-            {
-                MessageBox.Show("Por favor, preencha os campos obrigatórios. (*)", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
+            if (!_validacaoLocatarioCriar.Validar()) return;
 
             DateTime? dataNascimento = null;
             if (!string.IsNullOrWhiteSpace(DpLocatarioNascimentoCriar.Text))
@@ -3166,12 +3252,7 @@ namespace Imob
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(TxtLocatarioNomeEditar.Text) ||
-                string.IsNullOrWhiteSpace(TxtLocatarioCpfCnpjEditar.Text))
-            {
-                MessageBox.Show("Por favor, preencha os campos obrigatórios. (*)", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
+            if (!_validacaoLocatarioEditar.Validar()) return;
 
             DateTime? dataNascimento = null;
             if (!string.IsNullOrWhiteSpace(DpLocatarioNascimentoEditar.Text))
@@ -3790,12 +3871,7 @@ namespace Imob
 
         private async void BtnSalvarProprietarioCriar_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(TxtProprietarioNomeCriar.Text) ||
-                string.IsNullOrWhiteSpace(TxtProprietarioCpfCnpjCriar.Text))
-            {
-                MessageBox.Show("Por favor, preencha os campos obrigatórios. (*)", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
+            if (!_validacaoProprietarioCriar.Validar()) return;
 
             DateTime? dataNascimento = null;
             if (!string.IsNullOrWhiteSpace(DpProprietarioNascimentoCriar.Text))
@@ -3921,12 +3997,7 @@ namespace Imob
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(TxtProprietarioNomeEditar.Text) ||
-                string.IsNullOrWhiteSpace(TxtProprietarioCpfCnpjEditar.Text))
-            {
-                MessageBox.Show("Por favor, preencha os campos obrigatórios. (*)", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
+            if (!_validacaoProprietarioEditar.Validar()) return;
 
             DateTime? dataNascimento = null;
             if (!string.IsNullOrWhiteSpace(DpProprietarioNascimentoEditar.Text))
@@ -4017,7 +4088,6 @@ namespace Imob
 
         private async void BtnSalvarContratoCriar_Click(object sender, RoutedEventArgs e)
         {
-            if (!PodeSalvarRepasse(_repasseContratoCriar)) return;
             string nomeContrato = TxtContratoNomeCriar.Text;
             TipoContratoDAO tipoContratoSelecionado = ComboTipoContratoCriar.SelectedItem as TipoContratoDAO;
             ModalidadeContratoDAO modalidadeSelecionada = ComboModalidadeContratoCriar.SelectedItem as ModalidadeContratoDAO;
@@ -4034,6 +4104,14 @@ namespace Imob
             string proposta = TxtContratoPropostaSegFiancaCriar.Text;
             string apolice = TxtContratoApoliceSegFiancaCriar.Text;
             var valorContratoTexto = TxtContratoValorCriar.Text;
+            bool contratoPreenchido = _validacaoContratoCriar.Validar();
+            bool testemunhasPreenchidas = _validacaoTestemunhasCriar.Validar();
+            if (!contratoPreenchido || !testemunhasPreenchidas)
+            {
+                if (testemunhasPreenchidas) MessageBox.Show("Por favor, preencha todos os campos obrigatórios. (*)", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            if (!PodeSalvarRepasse(_repasseContratoCriar)) return;
             if (!ValidarTestemunhas(out var testemunhas, TxtContratoTestemunha1Criar, TxtContratoTestemunha2Criar, TxtContratoTestemunha3Criar)) return;
 
             if (!int.TryParse(TxtContratoPrazoMesesCriar.Text, out int prazo))
@@ -4060,7 +4138,8 @@ namespace Imob
                 return;
             }
 
-            if (string.IsNullOrEmpty(nomeContrato) ||
+            if (string.IsNullOrWhiteSpace(nomeContrato) ||
+                tipoContratoSelecionado == null ||
                 modalidadeSelecionada == null ||
                 objetoSelecionado == null ||
                 proprietarioSelecionado == null ||
@@ -4103,14 +4182,26 @@ namespace Imob
 
             };
 
+            BtnSalvarContratoCriar.IsEnabled = false;
+            BtnFecharModalContratosCriar.IsEnabled = false;
             try
             {
                 await contrato.CadastrarContrato(HttpClientFixo);
+            }
+            catch (Imob.Services.CriacaoPendenteException ex)
+            {
+                InformarCriacaoPendente(ex);
+                return;
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Erro ao cadastrar contrato: " + ex.Message, "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
+            }
+            finally
+            {
+                BtnSalvarContratoCriar.IsEnabled = true;
+                BtnFecharModalContratosCriar.IsEnabled = true;
             }
 
             MessageBox.Show("Contrato cadastrado com sucesso!", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -4148,7 +4239,6 @@ namespace Imob
 
         private async void BtnSalvarContratoVisualizar_Click(object sender, RoutedEventArgs e)
         {
-            if (!PodeSalvarRepasse(_repasseContratoVisualizar)) return;
             if (ContratosDataGrid.SelectedItem is not ContratoDAO contratoSelecionado)
             {
                 MessageBox.Show("Nenhum contrato selecionado.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -4190,6 +4280,14 @@ namespace Imob
             string proposta = TxtContratoPropostaSegFiancaVisualizar.Text;
             string apolice = TxtContratoApoliceSegFiancaVisualizar.Text;
             var valorContratoTexto = TxtContratoValorVisualizar.Text;
+            bool contratoPreenchido = _validacaoContratoEditar.Validar();
+            bool testemunhasPreenchidas = _validacaoTestemunhasEditar.Validar();
+            if (!contratoPreenchido || !testemunhasPreenchidas)
+            {
+                if (testemunhasPreenchidas) MessageBox.Show("Por favor, preencha todos os campos obrigatórios. (*)", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            if (!PodeSalvarRepasse(_repasseContratoVisualizar)) return;
             if (!ValidarTestemunhas(out var testemunhas, TxtContratoTestemunha1Visualizar, TxtContratoTestemunha2Visualizar, TxtContratoTestemunha3Visualizar)) return;
 
             if (!ModalidadeEhFiador(modalidadeSelecionada))

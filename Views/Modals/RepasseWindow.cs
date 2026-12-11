@@ -15,6 +15,7 @@ namespace Imob.Views.Modals
         private readonly Func<CobrancaDAO, HttpClient, Task> _abrirRepasseManual;
         private readonly DataGrid _grid;
         private readonly TextBox _transferencia;
+        private readonly TextBlock _rotuloTransferencia;
         private readonly TextBlock _mensagem;
         private readonly Button _atualizar;
         private readonly Button _manual;
@@ -72,7 +73,15 @@ namespace Imob.Views.Modals
             var painelAvancado = new StackPanel { Margin = new Thickness(8) };
             painelAvancado.Children.Add(new TextBlock { Text = "Use estas opções somente após confirmar com o suporte se o valor já foi enviado ou se ainda pode ser tentado. Não repita uma solicitação enquanto houver dúvida.", TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6), Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(92, 99, 112)) });
             var linhaAvancada = new WrapPanel();
-            linhaAvancada.Children.Add(new TextBlock { Text = "Código informado pelo suporte:", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 4, 0) });
+            _rotuloTransferencia = new TextBlock { Text = "Código informado pelo suporte:*", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 4, 0) };
+            linhaAvancada.Children.Add(_rotuloTransferencia);
+            _transferencia.TextChanged += (_, _) =>
+            {
+                if (string.IsNullOrWhiteSpace(_transferencia.Text)) return;
+                _transferencia.ClearValue(Control.BorderBrushProperty);
+                _transferencia.ClearValue(Control.BorderThicknessProperty);
+                _rotuloTransferencia.ClearValue(TextBlock.ForegroundProperty);
+            };
             linhaAvancada.Children.Add(_transferencia);
             linhaAvancada.Children.Add(_conciliar);
             linhaAvancada.Children.Add(_retomar);
@@ -153,6 +162,12 @@ namespace Imob.Views.Modals
             var id = _transferencia.Text.Trim();
             if (string.IsNullOrWhiteSpace(id) || id.Length > 128)
             {
+                if (string.IsNullOrWhiteSpace(id))
+                {
+                    _transferencia.BorderBrush = System.Windows.Media.Brushes.Firebrick;
+                    _transferencia.BorderThickness = new Thickness(2);
+                    _rotuloTransferencia.Foreground = System.Windows.Media.Brushes.Firebrick;
+                }
                 _mensagem.Text = "Informe o ID da transferência no Asaas, com até 128 caracteres.";
                 return;
             }
