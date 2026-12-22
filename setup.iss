@@ -1,6 +1,7 @@
+#define Executavel "bin\Release\net10.0-windows\win-x64\publish\Imob.exe"
 [Setup]
 AppName=Imob
-AppVersion=1.0.0
+AppVersion={#GetFileVersion(Executavel)}
 DefaultDirName={autopf}\Imob
 DefaultGroupName=Imob
 OutputBaseFilename=Imob-Setup

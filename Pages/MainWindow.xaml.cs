@@ -75,20 +75,30 @@ namespace Imob
                     btnEntrar.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFF77A10"));
                 }
             }
-            catch (Exception ex)
+            catch (HttpRequestException)
             {
-                MessageBox.Show($"Erro ao carregar usuários: {ex.Message}", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Não foi possível conectar à API. Verifique a conexão e o certificado HTTPS.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            catch (OperationCanceledException)
+            {
+                MessageBox.Show("O tempo limite de conexão com a API foi excedido.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
         private async void ButtonLogin_Click(object sender, RoutedEventArgs e)
         {
             if (isLoggingIn) return;
-            isLoggingIn = true;
 
             var login = txtUsuario.Text;
             var senha = txtSenha.Password;
+            var erroValidacao = Imob.Services.AutenticacaoService.ValidarCampos(login, senha);
+            if (erroValidacao != null)
+            {
+                MessageBox.Show(erroValidacao, "Erro", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
 
+            isLoggingIn = true;
             if (!sucessoConect)
             {
                 MessageBox.Show("Não foi possível carregar os usuários. Entre em contato com o administrador do sistema", "Erro", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -98,11 +108,10 @@ namespace Imob
 
             try
             {
-                var response = await client.GetAsync($"Usuario/Login?login={login}&senha={senha}");
+                using var response = await Imob.Services.AutenticacaoService.LoginAsync(App.ClienteAutenticacao, login, senha);
                 if (!response.IsSuccessStatusCode)
                 {
-                    MessageBox.Show("Usuário ou senha incorretos. Tente novamente.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
-                    isLoggingIn = false;
+                    MessageBox.Show(Imob.Services.AutenticacaoService.MensagemErro(response.StatusCode), "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
@@ -120,7 +129,7 @@ namespace Imob
                 tokenExpiration = loginResponse.Expiration;
                 client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(loginResponse.Tipo ?? "Bearer", tokenJwt);
 
-                var userResponse = await client.GetAsync($"Usuario/ObterPorLogin/{login}");
+                using var userResponse = await client.GetAsync($"Usuario/ObterPorLogin/{Uri.EscapeDataString(login)}");
                 if (!userResponse.IsSuccessStatusCode)
                 {
                     MessageBox.Show("Não foi possível obter os dados do usuário. Tente novamente.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -139,9 +148,24 @@ namespace Imob
                 sistemaWindow.Show();
                 this.Close();
             }
-            catch (Exception ex)
+            catch (HttpRequestException)
             {
-                MessageBox.Show($"Erro: {ex.Message}", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Não foi possível conectar à API. Verifique a conexão e o certificado HTTPS.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            catch (OperationCanceledException)
+            {
+                MessageBox.Show("O tempo limite de conexão com a API foi excedido. Tente novamente quando a conexão estiver disponível.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            catch (JsonException)
+            {
+                MessageBox.Show("A API retornou uma resposta de autenticação inválida.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            catch (InvalidOperationException)
+            {
+                MessageBox.Show("Não foi possível autenticar. Verifique se a configuração da API usa HTTPS e está correta.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            finally
+            {
                 isLoggingIn = false;
             }
         }
@@ -149,15 +173,14 @@ namespace Imob
 
         private void btnCriar_Click(object sender, RoutedEventArgs e)
         {
-            //TODO: Implementar funcionalidade de novo acesso
-            MessageBox.Show("Funcionalidade de novo acesso será implementada aqui.", "Novo acesso", MessageBoxButton.OK, MessageBoxImage.Information);
+            using var anonimo = new HttpClient { BaseAddress = client.BaseAddress };
+            new Imob.Views.Modals.AcessoWindow(this, anonimo, true).ShowDialog();
         }
 
-        private void EsqueciSenha_Click(object sender, MouseButtonEventArgs e)
+        private void EsqueciSenha_Click(object sender, RoutedEventArgs e)
         {
-            //TODO: Implementar funcionalidade de recuperação de senha
-            MessageBox.Show("Funcionalidade de recuperação de senha será implementada aqui.", "Recuperar Senha", MessageBoxButton.OK, MessageBoxImage.Information);
-
+            using var anonimo = new HttpClient { BaseAddress = client.BaseAddress };
+            new Imob.Views.Modals.AcessoWindow(this, anonimo, false).ShowDialog();
         }
     }
 }

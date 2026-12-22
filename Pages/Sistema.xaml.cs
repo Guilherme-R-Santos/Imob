@@ -46,6 +46,7 @@ namespace Imob
 
         private string _loginSessao;
         private string _senhaSessao;
+        private bool _renovacaoSuspensa;
         private readonly SemaphoreSlim _tokenRefreshSemaphore = new SemaphoreSlim(1, 1);
         private readonly DispatcherTimer _tokenRefreshTimer;
 
@@ -183,6 +184,42 @@ namespace Imob
             _ = RenovarTokenSeNecessarioAsync();
         }
 
+        private void AdicionarAcoesDaSessao()
+        {
+            var painel = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
+            var aviso = new TextBlock { Foreground = (Brush)new BrushConverter().ConvertFromString("#3F2412"), TextWrapping = TextWrapping.Wrap, MaxWidth = 300, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8) };
+            aviso.SetBinding(TextBlock.TextProperty, new Binding(nameof(App.MensagemVersao)) { Source = Application.Current });
+            var botao = new Button { Content = "Alterar senha", Style = (Style)FindResource("ModernButton"), Height = 36 };
+            botao.Click += AlterarSenha_Click;
+            painel.Children.Add(aviso);
+            painel.Children.Add(botao);
+            Grid.SetColumn(painel, 2);
+            NavBar.Children.Add(painel);
+        }
+
+        private void AlterarSenha_Click(object sender, RoutedEventArgs e)
+        {
+            new Imob.Views.Modals.AlterarSenhaWindow(this, AlterarSenhaAsync).ShowDialog();
+        }
+
+        private async Task<string> AlterarSenhaAsync(string atual, string nova, string confirmacao)
+        {
+            var validacao = Imob.Services.AcessoService.ValidarSenha(atual, nova, confirmacao);
+            if (validacao != null) return validacao;
+            await _tokenRefreshSemaphore.WaitAsync();
+            try
+            {
+                var erro = await Imob.Services.AcessoService.AlterarSenhaAsync(HttpClientFixo, atual, nova, confirmacao);
+                if (erro == null)
+                {
+                    _senhaSessao = null;
+                    _tokenRefreshTimer.Stop();
+                }
+                return erro;
+            }
+            finally { _tokenRefreshSemaphore.Release(); }
+        }
+
         private bool TokenProximoDaExpiracao()
         {
             if (!TokenExpiration.HasValue)
@@ -196,7 +233,7 @@ namespace Imob
 
         private async Task RenovarTokenSeNecessarioAsync()
         {
-            if (!TokenProximoDaExpiracao())
+            if (_renovacaoSuspensa || !TokenProximoDaExpiracao())
             {
                 return;
             }
@@ -209,17 +246,16 @@ namespace Imob
             await _tokenRefreshSemaphore.WaitAsync();
             try
             {
-                if (!TokenProximoDaExpiracao())
+                if (_renovacaoSuspensa || !TokenProximoDaExpiracao() || string.IsNullOrWhiteSpace(_loginSessao) || string.IsNullOrWhiteSpace(_senhaSessao))
                 {
                     return;
                 }
 
-                var loginEscapado = Uri.EscapeDataString(_loginSessao);
-                var senhaEscapada = Uri.EscapeDataString(_senhaSessao);
-                var response = await HttpClientFixo.GetAsync($"Usuario/Login?login={loginEscapado}&senha={senhaEscapada}");
+                using var response = await Imob.Services.AutenticacaoService.LoginAsync(App.ClienteAutenticacao, _loginSessao, _senhaSessao);
 
                 if (!response.IsSuccessStatusCode)
                 {
+                    SuspenderRenovacao(Imob.Services.AutenticacaoService.MensagemErro(response.StatusCode));
                     return;
                 }
 
@@ -228,6 +264,7 @@ namespace Imob
 
                 if (loginResponse == null || string.IsNullOrWhiteSpace(loginResponse.Token))
                 {
+                    SuspenderRenovacao("A API retornou uma resposta de autenticação inválida.");
                     return;
                 }
 
@@ -235,10 +272,34 @@ namespace Imob
                 TokenExpiration = loginResponse.Expiration;
                 AtualizarCabecalhosAutenticacao();
             }
+            catch (HttpRequestException)
+            {
+                SuspenderRenovacao("Não foi possível conectar à API. Verifique a conexão e o certificado HTTPS.");
+            }
+            catch (OperationCanceledException)
+            {
+                SuspenderRenovacao("O tempo limite de conexão com a API foi excedido.");
+            }
+            catch (JsonException)
+            {
+                SuspenderRenovacao("A API retornou uma resposta de autenticação inválida.");
+            }
+            catch (InvalidOperationException)
+            {
+                SuspenderRenovacao("Verifique se a configuração da API usa HTTPS e está correta.");
+            }
             finally
             {
                 _tokenRefreshSemaphore.Release();
             }
+        }
+
+        private void SuspenderRenovacao(string mensagem)
+        {
+            _renovacaoSuspensa = true;
+            _senhaSessao = null;
+            _tokenRefreshTimer.Stop();
+            MessageBox.Show($"Não foi possível renovar a sessão. {mensagem}\nEntre novamente quando necessário.", "Autenticação", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
         // Funções auxilires Inicio
@@ -1029,6 +1090,7 @@ namespace Imob
         {
 
             InitializeComponent();
+            AdicionarAcoesDaSessao();
             _validacaoProprietarioCriar = new(ProprietarioModalOverlayCriar, false, TxtProprietarioNomeCriar, TxtProprietarioCpfCnpjCriar, TxtProprietarioNacionalidadeCriar, TxtProprietarioEstadoCivilCriar, TxtProprietarioEmailCriar, DpProprietarioNascimentoCriar);
             _validacaoProprietarioEditar = new(ProprietarioModalOverlayEditar, true, TxtProprietarioNomeEditar, TxtProprietarioCpfCnpjEditar, TxtProprietarioNacionalidadeEditar, TxtProprietarioEstadoCivilEditar, TxtProprietarioEmailEditar, DpProprietarioNascimentoEditar);
             _validacaoLocatarioCriar = new(LocatarioModalOverlayCriar, false, TxtLocatarioNomeCriar, TxtLocatarioCpfCnpjCriar, TxtLocatarioNacionalidadeCriar, TxtLocatarioEstadoCivilCriar, TxtLocatarioEmailCriar, DpLocatarioNascimentoCriar);

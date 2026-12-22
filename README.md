@@ -32,9 +32,10 @@ Em telas menores ou com escala de exibição elevada, use as barras de rolagem h
 ## 🧩 Funcionalidades implementadas
 
 ### 🔐 Autenticação
-- Tela de login (`MainWindow`) com validação via API.
-- Recebimento de JWT e controle de expiração.
-- Renovação automática de token durante a sessão na tela principal (`Sistema`).
+- Tela de login (`MainWindow`) com validação via API, solicitação de novo acesso e recuperação de senha. As solicitações são recebidas para análise e o administrador fará contato por fora; não informe senhas na descrição. Após falha de conexão, confirme com o administrador antes de reenviar.
+- Recebimento de JWT e controle de expiração. A opção **Alterar senha** altera diretamente a própria senha; após o sucesso, a renovação automática é interrompida e será necessário entrar novamente quando a sessão expirar. Os demais tokens existentes não são revogados automaticamente.
+- Login e renovação enviam credenciais no corpo JSON de `POST /Usuario/Login`, sem retentativas automáticas após falha. Se a renovação falhar, entre novamente quando necessário. A API limita tentativas por IP; aguarde antes de tentar novamente após HTTP 429. Use HTTPS na implantação; HTTP é permitido apenas para desenvolvimento local.
+- Na abertura, uma consulta anônima e assíncrona informa atualização disponível ou falha na verificação, sem bloquear o uso.
 
 ### 👥 Gestão de pessoas
 - Módulos separados para:
@@ -175,7 +176,6 @@ O projeto **não está finalizado**. Pontos observados no estado atual:
 
 - funcionalidades essenciais de cadastro/listagem já implementadas;
 - módulo de vistoria ainda sem fluxo completo de CRUD;
-- recuperação de senha/novo acesso ainda marcados para implementação;
 - geração de PDF de contrato ainda em formato base (template inicial);
 - melhorias de robustez e padronização arquitetural ainda podem evoluir.
 
@@ -193,3 +193,9 @@ O projeto **não está finalizado**. Pontos observados no estado atual:
 2. Abra a solução no Visual Studio.
 3. Garanta que a API esteja ativa em `https://localhost:7251/`.
 4. Execute o projeto WPF (`Imob`).
+
+### Versão e instalador
+A propriedade `Version` de `Imob.csproj` é a fonte da versão incorporada ao executável. Atualize-a antes de publicar, usando três componentes numéricos. Publique em `bin\Release\net10.0-windows\win-x64\publish` e compile `setup.iss`: o instalador lê a versão do executável publicado. Não altere a versão diretamente no script do instalador.
+
+### Verificações automatizadas
+Execute `dotnet run --project Tests\Imob.Verificacao\Imob.Verificacao.csproj` para verificar validações, contratos HTTP e comparação de versões com respostas simuladas.

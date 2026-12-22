@@ -7,10 +7,12 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<UseWPF>true</UseWPF>
 		<ApplicationIcon>IcoImob.ico</ApplicationIcon>
+		<Version>1.0.0</Version>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<Compile Remove="ViewModels\**" />
+		<Compile Remove="Tests\**" />
 		<EmbeddedResource Remove="ViewModels\**" />
 		<None Remove="ViewModels\**" />
 		<Page Remove="ViewModels\**" />
